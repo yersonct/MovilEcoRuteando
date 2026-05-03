@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "EcoRuteando",
+    "slug": "ecoruteando-mobile",
+    "scheme": "ecoruteando",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "platforms": ["ios", "android", "web"],
+    "assetBundlePatterns": ["**/*"],
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#e8f3ec"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
