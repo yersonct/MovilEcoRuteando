@@ -17,6 +17,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { spacing, colors } from '../../src/shared/theme';
 import { useAuth } from '../../src/shared/store/AuthContext';
+import { useThemeMode } from '../../src/shared/store/ThemeContext';
 
 const OBSTACLE_TYPES = [
   { key: 'hole', label: 'Hueco en la vía', icon: 'alert-circle-outline' },
@@ -25,13 +26,19 @@ const OBSTACLE_TYPES = [
   { key: 'works', label: 'Obras en la vía', icon: 'construct-outline' },
   { key: 'traffic', label: 'Tráfico muy pesado', icon: 'car-outline' },
   { key: 'lighting', label: 'Falta de iluminación', icon: 'moon-outline' },
-  { key: 'other', label: 'Otro problema', icon: 'chatbubble-ellipses-outline' },
+  {
+    key: 'other',
+    label: 'Otro problema',
+    icon: 'chatbubble-ellipses-outline',
+  },
 ];
 
 export default function ReportScreen() {
   const router = useRouter();
   const { auth } = useAuth();
   const userEmail = auth.email ?? 'usuario@ecoruteando.com';
+  const { theme } = useThemeMode();
+  const isDark = theme === 'dark';
 
   const [selectedType, setSelectedType] = useState<string | null>(null);
   const [showTypeList, setShowTypeList] = useState(false);
@@ -68,7 +75,11 @@ export default function ReportScreen() {
 
   return (
     <LinearGradient
-      colors={['#1a3d2b', '#2c5f3f', '#4a8f65']}
+      colors={
+        isDark
+          ? ['#020617', '#022c22', '#064e3b']
+          : ['#1a3d2b', '#2c5f3f', '#4a8f65']
+      }
       style={s.bg}
       start={{ x: 0.1, y: 0 }}
       end={{ x: 0.9, y: 1 }}
@@ -77,20 +88,59 @@ export default function ReportScreen() {
         style={[
           s.safeArea,
           {
-            paddingTop: insets.top, // respeta notch
+            paddingTop: insets.top,
           },
         ]}
       >
-        <View style={s.circle1} />
-        <View style={s.circle2} />
-        <View style={s.circle3} />
+        <View
+          style={[
+            s.circle1,
+            {
+              backgroundColor: isDark
+                ? 'rgba(34,197,94,0.16)'
+                : 'rgba(94,168,122,0.18)',
+            },
+          ]}
+        />
+        <View
+          style={[
+            s.circle2,
+            {
+              backgroundColor: isDark
+                ? 'rgba(15,118,110,0.3)'
+                : 'rgba(44,95,63,0.25)',
+            },
+          ]}
+        />
+        <View
+          style={[
+            s.circle3,
+            {
+              backgroundColor: isDark
+                ? 'rgba(45,212,191,0.18)'
+                : 'rgba(168,217,188,0.18)',
+            },
+          ]}
+        />
 
         <ScrollView
           contentContainerStyle={s.scroll}
           showsVerticalScrollIndicator={false}
         >
           <View style={s.wrapper}>
-            <View style={s.card}>
+            <View
+              style={[
+                s.card,
+                {
+                  backgroundColor: isDark
+                    ? 'rgba(15,23,42,0.98)'
+                    : 'rgba(255,255,255,0.97)',
+                  borderColor: isDark
+                    ? 'rgba(55,65,81,0.9)'
+                    : 'rgba(255,255,255,0.6)',
+                },
+              ]}
+            >
               {/* Header */}
               <View style={s.headerRow}>
                 <TouchableOpacity
@@ -107,20 +157,58 @@ export default function ReportScreen() {
                 </TouchableOpacity>
 
                 <View style={s.headerTextBlock}>
-                  <Text style={s.title}>Reporte ciudadano</Text>
-                  <Text style={s.subtitle}>{userEmail}</Text>
+                  <Text
+                    style={[
+                      s.title,
+                      { color: isDark ? '#f9fafb' : colors.ecoDark },
+                    ]}
+                  >
+                    Reporte ciudadano
+                  </Text>
+                  <Text
+                    style={[
+                      s.subtitle,
+                      {
+                        color: isDark ? 'rgba(156,163,175,0.95)' : colors.textMuted,
+                      },
+                    ]}
+                  >
+                    {userEmail}
+                  </Text>
                 </View>
               </View>
 
-              <Text style={s.helperText}>
+              <Text
+                style={[
+                  s.helperText,
+                  { color: isDark ? '#d1d5db' : colors.textMuted },
+                ]}
+              >
                 Reporta obstáculos que dificulten las rutas ecológicas: huecos,
                 inundaciones, ciclorutas bloqueadas, falta de luz, etc.
               </Text>
 
               {/* Select de tipo de obstáculo */}
-              <Text style={s.sectionTitle}>Tipo de obstáculo</Text>
+              <Text
+                style={[
+                  s.sectionTitle,
+                  { color: isDark ? '#e5e7eb' : colors.ecoDark },
+                ]}
+              >
+                Tipo de obstáculo
+              </Text>
               <TouchableOpacity
-                style={s.selectTrigger}
+                style={[
+                  s.selectTrigger,
+                  {
+                    backgroundColor: isDark
+                      ? 'rgba(15,23,42,0.98)'
+                      : 'rgba(249,250,251,0.98)',
+                    borderColor: isDark
+                      ? 'rgba(55,65,81,0.9)'
+                      : 'rgba(209,213,219,0.9)',
+                  },
+                ]}
                 onPress={() => setShowTypeList(prev => !prev)}
               >
                 <View style={s.selectLeft}>
@@ -129,14 +217,28 @@ export default function ReportScreen() {
                       <Ionicons
                         name={selectedTypeObj.icon as any}
                         size={18}
-                        color="#047857"
+                        color="#22c55e"
                       />
-                      <Text style={s.selectText}>
+                      <Text
+                        style={[
+                          s.selectText,
+                          { color: isDark ? '#e5e7eb' : '#111827' },
+                        ]}
+                      >
                         {selectedTypeObj.label}
                       </Text>
                     </>
                   ) : (
-                    <Text style={s.selectPlaceholder}>
+                    <Text
+                      style={[
+                        s.selectPlaceholder,
+                        {
+                          color: isDark
+                            ? 'rgba(148,163,184,0.9)'
+                            : 'rgba(148,163,184,0.9)',
+                        },
+                      ]}
+                    >
                       Selecciona el tipo de obstáculo
                     </Text>
                   )}
@@ -144,12 +246,22 @@ export default function ReportScreen() {
                 <Ionicons
                   name={showTypeList ? 'chevron-up-outline' : 'chevron-down-outline'}
                   size={16}
-                  color="#4b5563"
+                  color={isDark ? '#9ca3af' : '#4b5563'}
                 />
               </TouchableOpacity>
 
               {showTypeList && (
-                <View style={s.selectList}>
+                <View
+                  style={[
+                    s.selectList,
+                    {
+                      backgroundColor: isDark ? '#020617' : '#f9fafb',
+                      borderColor: isDark
+                        ? 'rgba(55,65,81,0.9)'
+                        : 'rgba(209,213,219,0.9)',
+                    },
+                  ]}
+                >
                   {OBSTACLE_TYPES.map(item => (
                     <TouchableOpacity
                       key={item.key}
@@ -167,13 +279,22 @@ export default function ReportScreen() {
                           name={item.icon as any}
                           size={18}
                           color={
-                            selectedType === item.key ? '#ffffff' : '#047857'
+                            selectedType === item.key
+                              ? '#ffffff'
+                              : '#22c55e'
                           }
                         />
                         <Text
                           style={[
                             s.selectItemText,
-                            selectedType === item.key && s.selectItemTextSelected,
+                            {
+                              color:
+                                selectedType === item.key
+                                  ? '#ffffff'
+                                  : isDark
+                                  ? '#e5e7eb'
+                                  : '#111827',
+                            },
                           ]}
                         >
                           {item.label}
@@ -185,39 +306,89 @@ export default function ReportScreen() {
               )}
 
               {/* Ubicación */}
-              <Text style={s.sectionTitle}>Ubicación aproximada</Text>
+              <Text
+                style={[
+                  s.sectionTitle,
+                  { color: isDark ? '#e5e7eb' : colors.ecoDark },
+                ]}
+              >
+                Ubicación aproximada
+              </Text>
               <TextInput
                 placeholder="Ej: Cra 5 con calle 10, junto al parque"
                 placeholderTextColor="rgba(148,163,184,0.9)"
                 value={location}
                 onChangeText={setLocation}
-                style={s.input}
+                style={[
+                  s.input,
+                  {
+                    backgroundColor: isDark
+                      ? '#020617'
+                      : 'rgba(249,250,251,0.98)',
+                    borderColor: isDark
+                      ? 'rgba(55,65,81,0.9)'
+                      : 'rgba(209,213,219,0.9)',
+                    color: isDark ? '#e5e7eb' : '#111827',
+                  },
+                ]}
               />
 
               {/* Foto */}
-              <Text style={s.sectionTitle}>Foto del obstáculo</Text>
-              <Text style={s.photoHelp}>
+              <Text
+                style={[
+                  s.sectionTitle,
+                  { color: isDark ? '#e5e7eb' : colors.ecoDark },
+                ]}
+              >
+                Foto del obstáculo
+              </Text>
+              <Text
+                style={[
+                  s.photoHelp,
+                  { color: isDark ? '#9ca3af' : colors.textMuted },
+                ]}
+              >
                 Adjunta una foto para que el administrador pueda validar mejor el
                 reporte (muy recomendado).
               </Text>
 
               <View style={s.photoRow}>
                 <TouchableOpacity
-                  style={s.photoBtn}
+                  style={[
+                    s.photoBtn,
+                    {
+                      backgroundColor: isDark ? '#022c22' : '#ecfdf5',
+                      borderColor: isDark ? '#22c55e' : '#a7f3d0',
+                    },
+                  ]}
                   onPress={handlePickPhoto}
                 >
                   <Ionicons
                     name={photoUri ? 'images-outline' : 'camera-outline'}
                     size={18}
-                    color="#047857"
+                    color="#22c55e"
                   />
-                  <Text style={s.photoBtnText}>
+                  <Text
+                    style={[
+                      s.photoBtnText,
+                      { color: isDark ? '#bbf7d0' : '#047857' },
+                    ]}
+                  >
                     {photoUri ? 'Cambiar foto' : 'Tomar o seleccionar foto'}
                   </Text>
                 </TouchableOpacity>
 
                 {photoUri && (
-                  <View style={s.photoPreviewWrapper}>
+                  <View
+                    style={[
+                      s.photoPreviewWrapper,
+                      {
+                        borderColor: isDark
+                          ? 'rgba(55,65,81,0.9)'
+                          : 'rgba(209,213,219,0.9)',
+                      },
+                    ]}
+                  >
                     <Image
                       source={{ uri: photoUri }}
                       style={s.photoPreview}
@@ -228,7 +399,14 @@ export default function ReportScreen() {
               </View>
 
               {/* Detalles */}
-              <Text style={s.sectionTitle}>Detalles adicionales</Text>
+              <Text
+                style={[
+                  s.sectionTitle,
+                  { color: isDark ? '#e5e7eb' : colors.ecoDark },
+                ]}
+              >
+                Detalles adicionales
+              </Text>
               <TextInput
                 placeholder="Describe qué está pasando y cómo afecta la ruta..."
                 placeholderTextColor="rgba(148,163,184,0.9)"
@@ -236,7 +414,19 @@ export default function ReportScreen() {
                 onChangeText={setDetails}
                 multiline
                 numberOfLines={4}
-                style={[s.input, s.textarea]}
+                style={[
+                  s.input,
+                  s.textarea,
+                  {
+                    backgroundColor: isDark
+                      ? '#020617'
+                      : 'rgba(249,250,251,0.98)',
+                    borderColor: isDark
+                      ? 'rgba(55,65,81,0.9)'
+                      : 'rgba(209,213,219,0.9)',
+                    color: isDark ? '#e5e7eb' : '#111827',
+                  },
+                ]}
               />
 
               {/* Enviar */}
@@ -256,7 +446,12 @@ export default function ReportScreen() {
                 />
               </TouchableOpacity>
 
-              <Text style={s.footerNote}>
+              <Text
+                style={[
+                  s.footerNote,
+                  { color: isDark ? '#9ca3af' : colors.textMuted },
+                ]}
+              >
                 Los reportes serán validados según RF17 y RF18 del SRS y podrán
                 usarse para ajustar rutas y alertas ecológicas.
               </Text>
@@ -281,7 +476,6 @@ const s = StyleSheet.create({
     width: 260,
     height: 260,
     borderRadius: 130,
-    backgroundColor: 'rgba(94,168,122,0.18)',
     top: -80,
     right: -60,
   },
@@ -290,7 +484,6 @@ const s = StyleSheet.create({
     width: 200,
     height: 200,
     borderRadius: 100,
-    backgroundColor: 'rgba(44,95,63,0.25)',
     bottom: -60,
     left: -60,
   },
@@ -299,13 +492,12 @@ const s = StyleSheet.create({
     width: 160,
     height: 160,
     borderRadius: 80,
-    backgroundColor: 'rgba(168,217,188,0.18)',
     top: 220,
     left: 10,
   },
   scroll: {
     flexGrow: 1,
-    paddingTop: spacing.sm,      // menos padding arriba
+    paddingTop: spacing.sm,
     paddingBottom: spacing.xl,
     paddingHorizontal: spacing.md,
   },
@@ -316,11 +508,9 @@ const s = StyleSheet.create({
   },
   card: {
     width: '100%',
-    backgroundColor: 'rgba(255,255,255,0.97)',
     borderRadius: 24,
     padding: spacing.lg,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.6)',
   },
 
   headerRow: {
@@ -329,7 +519,7 @@ const s = StyleSheet.create({
     marginBottom: spacing.md,
     justifyContent: 'space-between',
     gap: spacing.md,
-    marginTop: -4, // lo sube un poquito para que no se vea tan abajo
+    marginTop: -4,
   },
   backBtn: {
     flexDirection: 'row',
@@ -374,10 +564,8 @@ const s = StyleSheet.create({
   selectTrigger: {
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: 'rgba(209,213,219,0.9)',
     paddingHorizontal: spacing.md,
     paddingVertical: 8,
-    backgroundColor: 'rgba(249,250,251,0.98)',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -392,18 +580,14 @@ const s = StyleSheet.create({
   selectPlaceholder: {
     fontFamily: 'Times New Roman',
     fontSize: 13,
-    color: 'rgba(148,163,184,0.9)',
   },
   selectText: {
     fontFamily: 'Times New Roman',
     fontSize: 13,
-    color: '#111827',
   },
   selectList: {
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: 'rgba(209,213,219,0.9)',
-    backgroundColor: '#f9fafb',
     marginBottom: spacing.sm,
     overflow: 'hidden',
   },
@@ -424,20 +608,15 @@ const s = StyleSheet.create({
     fontSize: 13,
     color: '#111827',
   },
-  selectItemTextSelected: {
-    color: '#ffffff',
-  },
 
   input: {
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: 'rgba(209,213,219,0.9)',
     paddingHorizontal: spacing.md,
     paddingVertical: 8,
     fontFamily: 'Times New Roman',
     fontSize: 13,
     color: '#111827',
-    backgroundColor: 'rgba(249,250,251,0.98)',
   },
   textarea: {
     minHeight: 90,
@@ -463,21 +642,17 @@ const s = StyleSheet.create({
     gap: 6,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: '#a7f3d0',
-    backgroundColor: '#ecfdf5',
     paddingHorizontal: 10,
     paddingVertical: 6,
   },
   photoBtnText: {
     fontFamily: 'Times New Roman',
     fontSize: 12,
-    color: '#047857',
   },
   photoPreviewWrapper: {
     borderRadius: 14,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: 'rgba(209,213,219,0.9)',
     backgroundColor: '#020617',
   },
   photoPreview: {

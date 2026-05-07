@@ -15,6 +15,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { spacing, colors } from '../../src/shared/theme';
 import { useAuth } from '../../src/shared/store/AuthContext';
+import { useThemeMode } from '../../src/shared/store/ThemeContext';
 
 const MOCK_FAVORITES = [
   {
@@ -39,12 +40,18 @@ export default function FavoritesScreen() {
   const router = useRouter();
   const { auth } = useAuth();
   const userEmail = auth.email ?? 'usuario@ecoruteando.com';
+  const { theme } = useThemeMode();
+  const isDark = theme === 'dark';
 
   const insets = useSafeAreaInsets();
 
   return (
     <LinearGradient
-      colors={['#1a3d2b', '#2c5f3f', '#4a8f65']}
+      colors={
+        isDark
+          ? ['#020617', '#022c22', '#064e3b']
+          : ['#1a3d2b', '#2c5f3f', '#4a8f65']
+      }
       style={s.bg}
       start={{ x: 0.1, y: 0 }}
       end={{ x: 0.9, y: 1 }}
@@ -58,9 +65,36 @@ export default function FavoritesScreen() {
         ]}
       >
         {/* burbujas */}
-        <View style={s.circle1} />
-        <View style={s.circle2} />
-        <View style={s.circle3} />
+        <View
+          style={[
+            s.circle1,
+            {
+              backgroundColor: isDark
+                ? 'rgba(34,197,94,0.16)'
+                : 'rgba(94,168,122,0.18)',
+            },
+          ]}
+        />
+        <View
+          style={[
+            s.circle2,
+            {
+              backgroundColor: isDark
+                ? 'rgba(15,118,110,0.3)'
+                : 'rgba(44,95,63,0.25)',
+            },
+          ]}
+        />
+        <View
+          style={[
+            s.circle3,
+            {
+              backgroundColor: isDark
+                ? 'rgba(45,212,191,0.18)'
+                : 'rgba(168,217,188,0.18)',
+            },
+          ]}
+        />
 
         <ScrollView
           contentContainerStyle={s.scroll}
@@ -90,29 +124,79 @@ export default function FavoritesScreen() {
 
             {/* Resumen */}
             <View style={s.summaryRow}>
-              <View style={s.summaryCard}>
+              <View
+                style={[
+                  s.summaryCard,
+                  {
+                    backgroundColor: isDark
+                      ? 'rgba(15,23,42,0.98)'
+                      : 'rgba(249,250,251,0.96)',
+                    borderColor: isDark
+                      ? 'rgba(148,163,184,0.6)'
+                      : 'rgba(148,163,184,0.45)',
+                  },
+                ]}
+              >
                 <Ionicons
                   name="heart-outline"
                   size={18}
-                  color="#b91c1c"
+                  color="#f97373"
                 />
                 <View style={{ flex: 1 }}>
-                  <Text style={s.summaryLabel}>Rutas guardadas</Text>
-                  <Text style={s.summaryNumber}>
+                  <Text
+                    style={[
+                      s.summaryLabel,
+                      { color: isDark ? '#fecaca' : '#b91c1c' },
+                    ]}
+                  >
+                    Rutas guardadas
+                  </Text>
+                  <Text
+                    style={[
+                      s.summaryNumber,
+                      { color: isDark ? '#fee2e2' : '#022c22' },
+                    ]}
+                  >
                     {MOCK_FAVORITES.length}
                   </Text>
                 </View>
               </View>
 
-              <View style={s.summaryCard}>
+              <View
+                style={[
+                  s.summaryCard,
+                  {
+                    backgroundColor: isDark
+                      ? 'rgba(15,23,42,0.98)'
+                      : 'rgba(249,250,251,0.96)',
+                    borderColor: isDark
+                      ? 'rgba(148,163,184,0.6)'
+                      : 'rgba(148,163,184,0.45)',
+                  },
+                ]}
+              >
                 <Ionicons
                   name="leaf-outline"
                   size={18}
                   color="#16a34a"
                 />
                 <View style={{ flex: 1 }}>
-                  <Text style={s.summaryLabel}>Enfoque</Text>
-                  <Text style={s.summaryNumber}>Rutas eco</Text>
+                  <Text
+                    style={[
+                      s.summaryLabel,
+                      { color: isDark ? '#bbf7d0' : '#047857' },
+                    ]}
+                  >
+                    Enfoque
+                  </Text>
+                  <Text
+                    style={[
+                      s.summaryNumber,
+                      { color: isDark ? '#bbf7d0' : '#022c22' },
+                    ]}
+                  >
+                    Rutas eco
+                  </Text>
                 </View>
               </View>
             </View>
@@ -120,7 +204,20 @@ export default function FavoritesScreen() {
             {/* Lista de favoritas */}
             <View style={s.list}>
               {MOCK_FAVORITES.map(route => (
-                <View key={route.id} style={s.routeCard}>
+                <View
+                  key={route.id}
+                  style={[
+                    s.routeCard,
+                    {
+                      backgroundColor: isDark
+                        ? 'rgba(15,23,42,0.98)'
+                        : 'rgba(249,250,251,0.98)',
+                      borderColor: isDark
+                        ? 'rgba(55,65,81,0.9)'
+                        : 'rgba(209,213,219,0.8)',
+                    },
+                  ]}
+                >
                   <View style={s.routeHeader}>
                     <View style={s.routeNameBlock}>
                       <Ionicons
@@ -128,66 +225,171 @@ export default function FavoritesScreen() {
                         size={18}
                         color="#ef4444"
                       />
-                      <Text style={s.routeName}>{route.name}</Text>
+                      <Text
+                        style={[
+                          s.routeName,
+                          { color: isDark ? '#f9fafb' : '#111827' },
+                        ]}
+                      >
+                        {route.name}
+                      </Text>
                     </View>
-                    <View style={s.badge}>
+                    <View
+                      style={[
+                        s.badge,
+                        {
+                          backgroundColor: isDark ? '#064e3b' : '#dcfce7',
+                        },
+                      ]}
+                    >
                       <Ionicons
                         name="sparkles-outline"
                         size={14}
-                        color="#047857"
+                        color="#22c55e"
                       />
-                      <Text style={s.badgeText}>Eco</Text>
+                      <Text
+                        style={[
+                          s.badgeText,
+                          { color: isDark ? '#bbf7d0' : '#047857' },
+                        ]}
+                      >
+                        Eco
+                      </Text>
                     </View>
                   </View>
 
                   <View style={s.routeMainRow}>
                     <View style={s.routeLineCol}>
-                      <View style={s.routeDot} />
-                      <View style={s.routeLine} />
                       <View
                         style={[
                           s.routeDot,
-                          { backgroundColor: '#0f172a' },
+                          { backgroundColor: '#16a34a' },
+                        ]}
+                      />
+                      <View
+                        style={[
+                          s.routeLine,
+                          {
+                            backgroundColor: isDark
+                              ? 'rgba(148,163,184,0.8)'
+                              : 'rgba(148,163,184,0.8)',
+                          },
+                        ]}
+                      />
+                      <View
+                        style={[
+                          s.routeDot,
+                          {
+                            backgroundColor: isDark ? '#e5e7eb' : '#0f172a',
+                          },
                         ]}
                       />
                     </View>
 
                     <View style={s.routeTextCol}>
-                      <Text style={s.routeLabel}>Origen</Text>
-                      <Text style={s.routeValue}>{route.from}</Text>
+                      <Text
+                        style={[
+                          s.routeLabel,
+                          { color: isDark ? '#9ca3af' : '#6b7280' },
+                        ]}
+                      >
+                        Origen
+                      </Text>
+                      <Text
+                        style={[
+                          s.routeValue,
+                          { color: isDark ? '#e5e7eb' : '#111827' },
+                        ]}
+                      >
+                        {route.from}
+                      </Text>
 
                       <Text
-                        style={[s.routeLabel, { marginTop: 6 }]}
+                        style={[
+                          s.routeLabel,
+                          {
+                            marginTop: 6,
+                            color: isDark ? '#9ca3af' : '#6b7280',
+                          },
+                        ]}
                       >
                         Destino
                       </Text>
-                      <Text style={s.routeValue}>{route.to}</Text>
+                      <Text
+                        style={[
+                          s.routeValue,
+                          { color: isDark ? '#e5e7eb' : '#111827' },
+                        ]}
+                      >
+                        {route.to}
+                      </Text>
                     </View>
                   </View>
 
                   <View style={s.metaRow}>
-                    <View style={s.chip}>
+                    <View
+                      style={[
+                        s.chip,
+                        {
+                          backgroundColor: isDark ? '#022c22' : '#bbf7d0',
+                        },
+                      ]}
+                    >
                       <Ionicons
                         name="bicycle-outline"
                         size={14}
-                        color="#065f46"
+                        color="#22c55e"
                       />
-                      <Text style={s.chipText}>{route.mode}</Text>
+                      <Text
+                        style={[
+                          s.chipText,
+                          { color: isDark ? '#bbf7d0' : '#065f46' },
+                        ]}
+                      >
+                        {route.mode}
+                      </Text>
                     </View>
 
-                    <View style={s.co2Pill}>
+                    <View
+                      style={[
+                        s.co2Pill,
+                        {
+                          backgroundColor: isDark
+                            ? 'rgba(6,78,59,0.6)'
+                            : 'rgba(240,253,250,0.9)',
+                          borderColor: isDark
+                            ? 'rgba(45,212,191,0.9)'
+                            : 'rgba(45,212,191,0.7)',
+                        },
+                      ]}
+                    >
                       <Ionicons
                         name="cloud-outline"
                         size={14}
                         color="#16a34a"
                       />
-                      <Text style={s.co2Text}>{route.co2}</Text>
+                      <Text
+                        style={[
+                          s.co2Text,
+                          { color: isDark ? '#bbf7d0' : '#047857' },
+                        ]}
+                      >
+                        {route.co2}
+                      </Text>
                     </View>
                   </View>
 
                   <View style={s.actionsRow}>
                     <TouchableOpacity
-                      style={s.secondaryBtn}
+                      style={[
+                        s.secondaryBtn,
+                        {
+                          backgroundColor: isDark
+                            ? 'rgba(15,23,42,0.9)'
+                            : '#ecfdf5',
+                          borderColor: isDark ? '#22c55e' : '#a7f3d0',
+                        },
+                      ]}
                       onPress={() => {
                         // abrir detalle más adelante
                       }}
@@ -195,15 +397,23 @@ export default function FavoritesScreen() {
                       <Ionicons
                         name="information-circle-outline"
                         size={14}
-                        color="#047857"
+                        color={isDark ? '#bbf7d0' : '#047857'}
                       />
-                      <Text style={s.secondaryBtnText}>
+                      <Text
+                        style={[
+                          s.secondaryBtnText,
+                          { color: isDark ? '#bbf7d0' : '#047857' },
+                        ]}
+                      >
                         Ver detalles
                       </Text>
                     </TouchableOpacity>
 
                     <TouchableOpacity
-                      style={s.primaryBtn}
+                      style={[
+                        s.primaryBtn,
+                        { backgroundColor: colors.ecoMain },
+                      ]}
                       onPress={() => {
                         // usar esta ruta más adelante
                       }}
@@ -241,7 +451,6 @@ const s = StyleSheet.create({
     width: 260,
     height: 260,
     borderRadius: 130,
-    backgroundColor: 'rgba(94,168,122,0.18)',
     top: -80,
     right: -60,
   },
@@ -250,7 +459,6 @@ const s = StyleSheet.create({
     width: 220,
     height: 220,
     borderRadius: 110,
-    backgroundColor: 'rgba(44,95,63,0.25)',
     bottom: -60,
     left: -60,
   },
@@ -259,13 +467,12 @@ const s = StyleSheet.create({
     width: 160,
     height: 160,
     borderRadius: 80,
-    backgroundColor: 'rgba(168,217,188,0.18)',
     top: 220,
     left: 10,
   },
   scroll: {
     flexGrow: 1,
-    paddingTop: spacing.sm,     // igual que history / plan-route
+    paddingTop: spacing.sm,
     paddingBottom: spacing.xl,
     paddingHorizontal: spacing.md,
   },
@@ -280,7 +487,7 @@ const s = StyleSheet.create({
     alignItems: 'center',
     marginBottom: spacing.md,
     justifyContent: 'space-between',
-    marginTop: -4, // lo sube un pelito
+    marginTop: -4,
   },
   backBtn: {
     flexDirection: 'row',

@@ -23,7 +23,7 @@ type TabKey = 'personal' | 'security' | 'support';
 
 export default function ProfileScreen() {
   const router = useRouter();
-  const { theme, toggleTheme } = useThemeMode();
+  const { theme } = useThemeMode();
   const { auth } = useAuth();
   const isDark = theme === 'dark';
 
@@ -79,16 +79,15 @@ export default function ProfileScreen() {
     // RF6 eliminación de cuenta
   };
 
-  const bgGradient = isDark
-    ? ['#022c22', '#064e3b', '#052e16']
-    : ['#e0f2f1', '#d1fae5', '#ecfdf5'];
+  // Mismo fondo en claro y oscuro que las demás pantallas
+  const bgGradient = ['#1a3d2b', '#2c5f3f', '#4a8f65'];
 
   return (
     <LinearGradient
       colors={bgGradient}
       style={s.bg}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
+      start={{ x: 0.1, y: 0 }}
+      end={{ x: 0.9, y: 1 }}
     >
       <SafeAreaView
         style={[
@@ -98,6 +97,11 @@ export default function ProfileScreen() {
           },
         ]}
       >
+        {/* burbujas */}
+        <View style={s.circle1} />
+        <View style={s.circle2} />
+        <View style={s.circle3} />
+
         {/* Header */}
         <View style={[s.header, { marginTop: -4 }]}>
           <View style={s.headerLeft}>
@@ -120,18 +124,7 @@ export default function ProfileScreen() {
             </Text>
           </View>
 
-          <View style={s.headerRight}>
-            <TouchableOpacity
-              style={s.themeBtn}
-              onPress={toggleTheme}
-            >
-              <Ionicons
-                name={isDark ? 'sunny-outline' : 'moon-outline'}
-                size={18}
-                color={isDark ? '#facc15' : '#0f172a'}
-              />
-            </TouchableOpacity>
-          </View>
+          <View style={s.headerRight} />
         </View>
 
         {/* Badge usuario + foto */}
@@ -143,7 +136,12 @@ export default function ProfileScreen() {
             {avatarUri ? (
               <Image source={{ uri: avatarUri }} style={s.avatar} />
             ) : (
-              <View style={s.avatarPlaceholder}>
+              <View
+                style={[
+                  s.avatarPlaceholder,
+                  isDark && { backgroundColor: 'rgba(15,118,110,0.35)' },
+                ]}
+              >
                 <Ionicons
                   name="person-outline"
                   size={38}
@@ -173,18 +171,28 @@ export default function ProfileScreen() {
         {/* Tabs */}
         <View style={s.tabsRow}>
           <TouchableOpacity
-            style={[s.tab, activeTab === 'personal' && s.tabActive]}
+            style={[
+              s.tab,
+              activeTab === 'personal' && (isDark ? s.tabActiveDark : s.tabActive),
+            ]}
             onPress={() => setActiveTab('personal')}
           >
             <Ionicons
               name="person-outline"
               size={16}
-              color={activeTab === 'personal' ? '#ecfdf5' : '#065f46'}
+              color={
+                activeTab === 'personal'
+                  ? '#ecfdf5'
+                  : isDark
+                  ? '#bbf7d0'
+                  : '#065f46'
+              }
             />
             <Text
               style={[
                 s.tabText,
                 activeTab === 'personal' && s.tabTextActive,
+                isDark && { color: activeTab === 'personal' ? '#ecfdf5' : '#bbf7d0' },
               ]}
             >
               Perfil y ajustes
@@ -192,18 +200,28 @@ export default function ProfileScreen() {
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[s.tab, activeTab === 'security' && s.tabActive]}
+            style={[
+              s.tab,
+              activeTab === 'security' && (isDark ? s.tabActiveDark : s.tabActive),
+            ]}
             onPress={() => setActiveTab('security')}
           >
             <Ionicons
               name="shield-checkmark-outline"
               size={16}
-              color={activeTab === 'security' ? '#ecfdf5' : '#065f46'}
+              color={
+                activeTab === 'security'
+                  ? '#ecfdf5'
+                  : isDark
+                  ? '#bbf7d0'
+                  : '#065f46'
+              }
             />
             <Text
               style={[
                 s.tabText,
                 activeTab === 'security' && s.tabTextActive,
+                isDark && { color: activeTab === 'security' ? '#ecfdf5' : '#bbf7d0' },
               ]}
             >
               Seguridad
@@ -211,18 +229,28 @@ export default function ProfileScreen() {
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[s.tab, activeTab === 'support' && s.tabActive]}
+            style={[
+              s.tab,
+              activeTab === 'support' && (isDark ? s.tabActiveDark : s.tabActive),
+            ]}
             onPress={() => setActiveTab('support')}
           >
             <Ionicons
               name="chatbubbles-outline"
               size={16}
-              color={activeTab === 'support' ? '#ecfdf5' : '#065f46'}
+              color={
+                activeTab === 'support'
+                  ? '#ecfdf5'
+                  : isDark
+                  ? '#bbf7d0'
+                  : '#065f46'
+              }
             />
             <Text
               style={[
                 s.tabText,
                 activeTab === 'support' && s.tabTextActive,
+                isDark && { color: activeTab === 'support' ? '#ecfdf5' : '#bbf7d0' },
               ]}
             >
               Soporte
@@ -236,9 +264,9 @@ export default function ProfileScreen() {
           contentContainerStyle={s.scroll}
           showsVerticalScrollIndicator={false}
         >
+          {/* PERSONAL */}
           {activeTab === 'personal' && (
             <View style={s.cardWrapper}>
-              {/* Datos personales */}
               <View style={[s.card, isDark && s.cardDark]}>
                 <Text
                   style={[
@@ -259,7 +287,9 @@ export default function ProfileScreen() {
 
                 <View style={s.fieldRow}>
                   <View style={s.fieldCol}>
-                    <Text style={s.fieldLabel}>Nombre completo</Text>
+                    <Text style={[s.fieldLabel, isDark && { color: '#9ca3af' }]}>
+                      Nombre completo
+                    </Text>
                     <TextInput
                       value={fullName}
                       onChangeText={setFullName}
@@ -269,7 +299,9 @@ export default function ProfileScreen() {
                     />
                   </View>
                   <View style={s.fieldCol}>
-                    <Text style={s.fieldLabel}>Documento (opcional)</Text>
+                    <Text style={[s.fieldLabel, isDark && { color: '#9ca3af' }]}>
+                      Documento (opcional)
+                    </Text>
                     <TextInput
                       value={documentId}
                       onChangeText={setDocumentId}
@@ -282,7 +314,9 @@ export default function ProfileScreen() {
 
                 <View style={s.fieldRow}>
                   <View style={s.fieldCol}>
-                    <Text style={s.fieldLabel}>Teléfono</Text>
+                    <Text style={[s.fieldLabel, isDark && { color: '#9ca3af' }]}>
+                      Teléfono
+                    </Text>
                     <TextInput
                       value={phone}
                       onChangeText={setPhone}
@@ -293,7 +327,9 @@ export default function ProfileScreen() {
                     />
                   </View>
                   <View style={s.fieldCol}>
-                    <Text style={s.fieldLabel}>Ciudad</Text>
+                    <Text style={[s.fieldLabel, isDark && { color: '#9ca3af' }]}>
+                      Ciudad
+                    </Text>
                     <TextInput
                       value={city}
                       onChangeText={setCity}
@@ -306,7 +342,9 @@ export default function ProfileScreen() {
 
                 <View style={s.fieldRow}>
                   <View style={s.fieldCol}>
-                    <Text style={s.fieldLabel}>Fecha de nacimiento</Text>
+                    <Text style={[s.fieldLabel, isDark && { color: '#9ca3af' }]}>
+                      Fecha de nacimiento
+                    </Text>
                     <TextInput
                       value={birthdate}
                       onChangeText={setBirthdate}
@@ -316,7 +354,9 @@ export default function ProfileScreen() {
                     />
                   </View>
                   <View style={s.fieldCol}>
-                    <Text style={s.fieldLabel}>Género (opcional)</Text>
+                    <Text style={[s.fieldLabel, isDark && { color: '#9ca3af' }]}>
+                      Género (opcional)
+                    </Text>
                     <View style={s.chipRow}>
                       {[
                         { id: 'm', label: 'Masculino' },
@@ -349,7 +389,7 @@ export default function ProfileScreen() {
                 </View>
 
                 <View style={{ marginTop: spacing.sm }}>
-                  <Text style={s.fieldLabel}>
+                  <Text style={[s.fieldLabel, isDark && { color: '#9ca3af' }]}>
                     Medio principal de transporte
                   </Text>
                   <View style={s.chipRow}>
@@ -367,9 +407,7 @@ export default function ProfileScreen() {
                             s.smallChip,
                             active && s.smallChipActive,
                           ]}
-                          onPress={() =>
-                            setMainTransport(opt.id as any)
-                          }
+                          onPress={() => setMainTransport(opt.id as any)}
                         >
                           <Text
                             style={[
@@ -386,7 +424,9 @@ export default function ProfileScreen() {
                 </View>
 
                 <View style={{ marginTop: spacing.sm }}>
-                  <Text style={s.fieldLabel}>Biografía</Text>
+                  <Text style={[s.fieldLabel, isDark && { color: '#9ca3af' }]}>
+                    Biografía
+                  </Text>
                   <TextInput
                     value={bio}
                     onChangeText={setBio}
@@ -421,12 +461,14 @@ export default function ProfileScreen() {
                     isDark && { color: '#9ca3af' },
                   ]}
                 >
-                  Idioma, tema y exportación de información según los requerimientos del SRS.
+                  Idioma y exportación de información según los requerimientos del SRS.
                 </Text>
 
                 <View style={s.fieldRowSingle}>
                   <View style={{ flex: 1 }}>
-                    <Text style={s.fieldLabel}>Idioma de la interfaz</Text>
+                    <Text style={[s.fieldLabel, isDark && { color: '#9ca3af' }]}>
+                      Idioma de la interfaz
+                    </Text>
                     <View style={s.chipRow}>
                       {[
                         { id: 'es', label: 'Español' },
@@ -441,9 +483,7 @@ export default function ProfileScreen() {
                               s.smallChip,
                               active && s.smallChipActive,
                             ]}
-                            onPress={() =>
-                              setLanguage(opt.id as any)
-                            }
+                            onPress={() => setLanguage(opt.id as any)}
                           >
                             <Text
                               style={[
@@ -461,7 +501,9 @@ export default function ProfileScreen() {
                 </View>
 
                 <View style={s.exportRow}>
-                  <Text style={s.fieldLabel}>Exportar mis datos</Text>
+                  <Text style={[s.fieldLabel, isDark && { color: '#9ca3af' }]}>
+                    Exportar mis datos
+                  </Text>
                   <View style={s.exportBtnRow}>
                     <TouchableOpacity
                       style={s.roundIconBtn}
@@ -486,7 +528,15 @@ export default function ProfileScreen() {
                   </View>
                 </View>
 
-                <View style={s.dangerBox}>
+                <View
+                  style={[
+                    s.dangerBox,
+                    isDark && {
+                      backgroundColor: 'rgba(127,29,29,0.2)',
+                      borderColor: '#fecaca',
+                    },
+                  ]}
+                >
                   <Text style={s.dangerTitle}>Zona de riesgo</Text>
                   <Text style={s.dangerText}>
                     Si eliminas tu cuenta, se borrarán tus datos personales y no
@@ -508,6 +558,7 @@ export default function ProfileScreen() {
             </View>
           )}
 
+          {/* SECURITY */}
           {activeTab === 'security' && (
             <View style={[s.card, isDark && s.cardDark]}>
               <Text
@@ -528,16 +579,33 @@ export default function ProfileScreen() {
               </Text>
 
               <View style={{ marginBottom: spacing.sm }}>
-                <Text style={s.fieldLabel}>Correo electrónico</Text>
-                <View style={s.disabledInput}>
-                  <Text style={s.disabledText}>
+                <Text style={[s.fieldLabel, isDark && { color: '#9ca3af' }]}>
+                  Correo electrónico
+                </Text>
+                <View
+                  style={[
+                    s.disabledInput,
+                    isDark && {
+                      backgroundColor: '#020617',
+                      borderColor: '#1f2937',
+                    },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      s.disabledText,
+                      isDark && { color: '#9ca3af' },
+                    ]}
+                  >
                     {auth.email ?? 'usuario@ecoruteando.com'}
                   </Text>
                 </View>
               </View>
 
               <View style={{ marginBottom: spacing.sm }}>
-                <Text style={s.fieldLabel}>Nueva contraseña</Text>
+                <Text style={[s.fieldLabel, isDark && { color: '#9ca3af' }]}>
+                  Nueva contraseña
+                </Text>
                 <TextInput
                   value={newPass}
                   onChangeText={setNewPass}
@@ -549,7 +617,9 @@ export default function ProfileScreen() {
               </View>
 
               <View style={{ marginBottom: spacing.sm }}>
-                <Text style={s.fieldLabel}>Confirmar contraseña</Text>
+                <Text style={[s.fieldLabel, isDark && { color: '#9ca3af' }]}>
+                  Confirmar contraseña
+                </Text>
                 <TextInput
                   value={confirmPass}
                   onChangeText={setConfirmPass}
@@ -560,7 +630,12 @@ export default function ProfileScreen() {
                 />
               </View>
 
-              <Text style={s.securityHint}>
+              <Text
+                style={[
+                  s.securityHint,
+                  isDark && { color: '#9ca3af' },
+                ]}
+              >
                 La contraseña debe tener mínimo 8 caracteres, una mayúscula, un número y un carácter especial.
               </Text>
 
@@ -573,6 +648,7 @@ export default function ProfileScreen() {
             </View>
           )}
 
+          {/* SUPPORT */}
           {activeTab === 'support' && (
             <View style={[s.card, isDark && s.cardDark]}>
               <Text
@@ -592,7 +668,9 @@ export default function ProfileScreen() {
                 ¿Tienes un problema o sugerencia? Envía un mensaje y el administrador revisará tu caso.
               </Text>
 
-              <Text style={s.fieldLabel}>Prioridad</Text>
+              <Text style={[s.fieldLabel, isDark && { color: '#9ca3af' }]}>
+                Prioridad
+              </Text>
               <View style={s.priorityRow}>
                 {[
                   { id: 'low', label: 'Baja' },
@@ -625,7 +703,9 @@ export default function ProfileScreen() {
               </View>
 
               <View style={{ marginTop: spacing.sm }}>
-                <Text style={s.fieldLabel}>Mensaje</Text>
+                <Text style={[s.fieldLabel, isDark && { color: '#9ca3af' }]}>
+                  Mensaje
+                </Text>
                 <TextInput
                   value={supportMessage}
                   onChangeText={setSupportMessage}
@@ -648,7 +728,12 @@ export default function ProfileScreen() {
                 <Text style={s.primaryBtnText}>Enviar mensaje</Text>
               </TouchableOpacity>
 
-              <Text style={s.supportHint}>
+              <Text
+                style={[
+                  s.supportHint,
+                  isDark && { color: '#9ca3af' },
+                ]}
+              >
                 Más adelante podrás chatear en tiempo real con el equipo de soporte desde esta sección.
               </Text>
             </View>
@@ -667,6 +752,34 @@ const s = StyleSheet.create({
   safeArea: {
     flex: 1,
   },
+  circle1: {
+    position: 'absolute',
+    width: 260,
+    height: 260,
+    borderRadius: 130,
+    backgroundColor: 'rgba(94,168,122,0.18)',
+    top: -80,
+    right: -60,
+  },
+  circle2: {
+    position: 'absolute',
+    width: 200,
+    height: 200,
+    borderRadius: 100,
+    backgroundColor: 'rgba(44,95,63,0.25)',
+    bottom: -60,
+    left: -60,
+  },
+  circle3: {
+    position: 'absolute',
+    width: 160,
+    height: 160,
+    borderRadius: 80,
+    backgroundColor: 'rgba(168,217,188,0.18)',
+    top: 220,
+    left: 10,
+  },
+
   header: {
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
@@ -696,16 +809,6 @@ const s = StyleSheet.create({
     fontFamily: 'Times New Roman',
     fontSize: 20,
     color: '#022c22',
-  },
-  themeBtn: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: 'rgba(248,250,252,0.9)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: 'rgba(148,163,184,0.5)',
   },
 
   userSection: {
@@ -779,6 +882,9 @@ const s = StyleSheet.create({
   tabActive: {
     backgroundColor: '#16a34a',
   },
+  tabActiveDark: {
+    backgroundColor: '#065f46',
+  },
   tabText: {
     fontFamily: 'Times New Roman',
     fontSize: 12,
@@ -804,7 +910,7 @@ const s = StyleSheet.create({
     marginBottom: spacing.md,
   },
   cardDark: {
-    backgroundColor: 'rgba(15,23,23,0.97)',
+    backgroundColor: 'rgba(15,23,42,0.98)',
     borderColor: 'rgba(148,163,184,0.4)',
   },
   cardTitle: {
@@ -997,5 +1103,21 @@ const s = StyleSheet.create({
     fontFamily: 'Times New Roman',
     fontSize: 11,
     color: '#6b7280',
+  },
+
+  primaryBtn: {
+    marginTop: spacing.md,
+    borderRadius: 999,
+    backgroundColor: colors.ecoMain,
+    paddingVertical: 9,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexDirection: 'row',
+    gap: 6,
+  },
+  primaryBtnText: {
+    fontFamily: 'Times New Roman',
+    fontSize: 13,
+    color: '#f9fafb',
   },
 });

@@ -75,13 +75,23 @@ export default function HomeScreen() {
       onPress: () => router.push('/(tabs)/profile'),
       gradient: ['#bfdbfe', '#1d4ed8'],
     },
-  ];
+  ] as const;
+
+  // Gradientes pasteles para modo oscuro, basados en los mismos colores
+  const darkGradients: Record<(typeof cards)[number]['key'], [string, string]> = {
+    plan: ['rgba(110,231,183,0.45)', 'rgba(5,150,105,0.7)'],
+    history: ['rgba(167,243,208,0.45)', 'rgba(16,185,129,0.7)'],
+    favorites: ['rgba(251,113,133,0.35)', 'rgba(248,113,113,0.7)'],
+    poi: ['rgba(110,231,183,0.4)', 'rgba(20,184,166,0.7)'],
+    report: ['rgba(254,202,202,0.38)', 'rgba(248,113,113,0.72)'],
+    profile: ['rgba(191,219,254,0.4)', 'rgba(37,99,235,0.8)'],
+  };
 
   return (
     <LinearGradient
       colors={
         isDark
-          ? ['#022c22', '#064e3b', '#14532d']
+          ? ['#020617', '#022c22', '#064e3b'] // fondo oscuro consistente
           : ['#1a3d2b', '#2c5f3f', '#4a8f65']
       }
       style={s.bg}
@@ -140,34 +150,88 @@ export default function HomeScreen() {
                   activeOpacity={0.93}
                 >
                   <LinearGradient
-                    colors={card.gradient}
+                    colors={
+                      isDark
+                        ? darkGradients[card.key]
+                        : card.gradient
+                    }
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 1 }}
                     style={s.card}
                   >
-                    <View style={s.cardIconCircle}>
+                    <View
+                      style={[
+                        s.cardIconCircle,
+                        {
+                          backgroundColor: isDark
+                            ? 'rgba(15,23,42,0.95)'
+                            : 'rgba(255,255,255,0.92)',
+                        },
+                      ]}
+                    >
                       <Ionicons
                         name={card.icon}
                         size={22}
-                        color="rgba(15,23,42,0.9)"
+                        color={isDark ? '#e5f9f0' : 'rgba(15,23,42,0.9)'}
                       />
                     </View>
-                    <Text style={s.cardTitle}>{card.title}</Text>
-                    <Text style={s.cardDesc}>{card.desc}</Text>
+                    <Text
+                      style={[
+                        s.cardTitle,
+                        { color: isDark ? '#0f172a' : '#0f172a' },
+                      ]}
+                    >
+                      {card.title}
+                    </Text>
+                    <Text
+                      style={[
+                        s.cardDesc,
+                        { color: isDark ? '#0f172a' : '#0f172a' },
+                      ]}
+                    >
+                      {card.desc}
+                    </Text>
                   </LinearGradient>
                 </TouchableOpacity>
               ))}
             </View>
 
             {/* Impacto ambiental */}
-            <View style={s.impactCard}>
-              <Text style={s.impactTitle}>Tu impacto en el planeta</Text>
-              <Text style={s.impactText}>
+            <View
+              style={[
+                s.impactCard,
+                {
+                  backgroundColor: isDark
+                    ? 'rgba(15,23,42,0.96)'
+                    : 'rgba(223,238,227,0.96)',
+                  borderColor: isDark
+                    ? 'rgba(45,212,191,0.6)'
+                    : 'rgba(148,163,184,0.4)',
+                },
+              ]}
+            >
+              <Text
+                style={[
+                  s.impactTitle,
+                  { color: isDark ? '#e5e7eb' : '#0f172a' },
+                ]}
+              >
+                Tu impacto en el planeta
+              </Text>
+              <Text
+                style={[
+                  s.impactText,
+                  { color: isDark ? '#d1d5db' : '#0f172a' },
+                ]}
+              >
                 Cada trayecto ecológico cuenta. Pronto podrás ver aquí el CO₂ que
                 has evitado emitir.
               </Text>
               <TouchableOpacity
-                style={s.impactButton}
+                style={[
+                  s.impactButton,
+                  { backgroundColor: isDark ? '#16a34a' : '#1f3f5b' },
+                ]}
                 onPress={() => router.push('/(tabs)/stats')}
               >
                 <Text style={s.impactButtonText}>
@@ -215,7 +279,7 @@ const s = StyleSheet.create({
   },
 
   scroll: {
-    paddingTop: spacing.sm + 4,   // un poco más de margen arriba
+    paddingTop: spacing.sm + 4,
     paddingBottom: spacing.xl,
     paddingHorizontal: spacing.md,
     alignItems: 'center',
@@ -230,7 +294,7 @@ const s = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: spacing.lg,
-    marginTop: 3,                // empuja logo + título + cerrar sesión hacia abajo
+    marginTop: 3,
   },
   logoRow: {
     flexDirection: 'row',
@@ -291,7 +355,6 @@ const s = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: 'rgba(255,255,255,0.92)',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: spacing.xs,
@@ -310,28 +373,25 @@ const s = StyleSheet.create({
 
   impactCard: {
     borderRadius: 24,
-    backgroundColor: 'rgba(223,238,227,0.96)',
     paddingVertical: spacing.lg,
     paddingHorizontal: spacing.lg,
     alignItems: 'center',
     marginBottom: spacing.lg,
+    borderWidth: 1,
   },
   impactTitle: {
     fontFamily: 'Times New Roman',
     fontSize: 20,
-    color: '#0f172a',
     marginBottom: spacing.xs,
   },
   impactText: {
     fontFamily: 'Times New Roman',
     fontSize: 13,
-    color: '#0f172a',
     textAlign: 'center',
     marginBottom: spacing.md,
   },
   impactButton: {
     borderRadius: 999,
-    backgroundColor: '#1f3f5b',
     paddingVertical: 10,
     paddingHorizontal: 28,
   },

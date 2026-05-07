@@ -15,6 +15,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { spacing, colors } from '../../src/shared/theme';
 import { useAuth } from '../../src/shared/store/AuthContext';
+import { useThemeMode } from '../../src/shared/store/ThemeContext';
 
 const MOCK_POI = [
   {
@@ -55,12 +56,18 @@ export default function PoiScreen() {
   const router = useRouter();
   const { auth } = useAuth();
   const userEmail = auth.email ?? 'usuario@ecoruteando.com';
+  const { theme } = useThemeMode();
+  const isDark = theme === 'dark';
 
   const insets = useSafeAreaInsets();
 
   return (
     <LinearGradient
-      colors={['#1a3d2b', '#2c5f3f', '#4a8f65']}
+      colors={
+        isDark
+          ? ['#020617', '#022c22', '#064e3b']
+          : ['#1a3d2b', '#2c5f3f', '#4a8f65']
+      }
       style={s.bg}
       start={{ x: 0.1, y: 0 }}
       end={{ x: 0.9, y: 1 }}
@@ -74,9 +81,36 @@ export default function PoiScreen() {
         ]}
       >
         {/* burbujas */}
-        <View style={s.circle1} />
-        <View style={s.circle2} />
-        <View style={s.circle3} />
+        <View
+          style={[
+            s.circle1,
+            {
+              backgroundColor: isDark
+                ? 'rgba(34,197,94,0.16)'
+                : 'rgba(94,168,122,0.18)',
+            },
+          ]}
+        />
+        <View
+          style={[
+            s.circle2,
+            {
+              backgroundColor: isDark
+                ? 'rgba(15,118,110,0.3)'
+                : 'rgba(44,95,63,0.25)',
+            },
+          ]}
+        />
+        <View
+          style={[
+            s.circle3,
+            {
+              backgroundColor: isDark
+                ? 'rgba(45,212,191,0.18)'
+                : 'rgba(168,217,188,0.18)',
+            },
+          ]}
+        />
 
         <ScrollView
           contentContainerStyle={s.scroll}
@@ -106,7 +140,12 @@ export default function PoiScreen() {
 
             {/* Texto de ayuda */}
             <View style={s.hero}>
-              <Text style={s.helperText}>
+              <Text
+                style={[
+                  s.helperText,
+                  { color: isDark ? '#e5e7eb' : '#e5e7eb' },
+                ]}
+              >
                 Explora lugares públicos cercanos a tus trayectos: parques, cafés,
                 cicloparqueaderos, puntos ecológicos y más.
               </Text>
@@ -115,34 +154,76 @@ export default function PoiScreen() {
             {/* Lista de puntos */}
             <View style={s.list}>
               {MOCK_POI.map(poi => (
-                <View key={poi.id} style={s.poiCard}>
+                <View
+                  key={poi.id}
+                  style={[
+                    s.poiCard,
+                    {
+                      backgroundColor: isDark
+                        ? 'rgba(15,23,42,0.98)'
+                        : 'rgba(249,250,251,0.98)',
+                      borderColor: isDark
+                        ? 'rgba(55,65,81,0.9)'
+                        : 'rgba(209,213,219,0.8)',
+                    },
+                  ]}
+                >
                   <View style={s.poiHeader}>
                     <View style={s.poiTitleRow}>
                       <Ionicons
                         name={poi.isEco ? 'leaf-outline' : 'location-outline'}
                         size={18}
-                        color={poi.isEco ? colors.ecoMain : '#0f172a'}
+                        color={
+                          poi.isEco
+                            ? colors.ecoMain
+                            : isDark
+                            ? '#e5e7eb'
+                            : '#0f172a'
+                        }
                       />
-                      <Text style={s.poiName}>{poi.name}</Text>
+                      <Text
+                        style={[
+                          s.poiName,
+                          { color: isDark ? '#f9fafb' : '#111827' },
+                        ]}
+                      >
+                        {poi.name}
+                      </Text>
                     </View>
 
                     <View
                       style={[
                         s.typeChip,
-                        poi.isEco && { backgroundColor: '#bbf7d0' },
+                        {
+                          backgroundColor: poi.isEco
+                            ? isDark
+                              ? '#064e3b'
+                              : '#bbf7d0'
+                            : isDark
+                            ? '#1f2937'
+                            : '#e5e7eb',
+                        },
                       ]}
                     >
                       {poi.isEco && (
                         <Ionicons
                           name="sparkles-outline"
                           size={12}
-                          color="#047857"
+                          color="#22c55e"
                         />
                       )}
                       <Text
                         style={[
                           s.typeChipText,
-                          poi.isEco && { color: '#047857' },
+                          {
+                            color: poi.isEco
+                              ? isDark
+                                ? '#bbf7d0'
+                                : '#047857'
+                              : isDark
+                              ? '#e5e7eb'
+                              : '#111827',
+                          },
                         ]}
                       >
                         {poi.type}
@@ -150,21 +231,43 @@ export default function PoiScreen() {
                     </View>
                   </View>
 
-                  <Text style={s.poiDesc}>{poi.desc}</Text>
+                  <Text
+                    style={[
+                      s.poiDesc,
+                      { color: isDark ? '#d1d5db' : '#4b5563' },
+                    ]}
+                  >
+                    {poi.desc}
+                  </Text>
 
                   <View style={s.poiFooter}>
                     <View style={s.distanceRow}>
                       <Ionicons
                         name="walk-outline"
                         size={14}
-                        color="#047857"
+                        color="#22c55e"
                       />
-                      <Text style={s.distanceText}>{poi.distance}</Text>
+                      <Text
+                        style={[
+                          s.distanceText,
+                          { color: isDark ? '#bbf7d0' : '#047857' },
+                        ]}
+                      >
+                        {poi.distance}
+                      </Text>
                     </View>
 
                     <View style={s.actionsRow}>
                       <TouchableOpacity
-                        style={s.secondaryBtn}
+                        style={[
+                          s.secondaryBtn,
+                          {
+                            backgroundColor: isDark
+                              ? 'rgba(15,23,42,0.9)'
+                              : '#ecfdf5',
+                            borderColor: isDark ? '#22c55e' : '#a7f3d0',
+                          },
+                        ]}
                         onPress={() => {
                           // futuro: detalle del POI
                         }}
@@ -172,13 +275,23 @@ export default function PoiScreen() {
                         <Ionicons
                           name="information-circle-outline"
                           size={14}
-                          color="#047857"
+                          color={isDark ? '#bbf7d0' : '#047857'}
                         />
-                        <Text style={s.secondaryBtnText}>Detalles</Text>
+                        <Text
+                          style={[
+                            s.secondaryBtnText,
+                            { color: isDark ? '#bbf7d0' : '#047857' },
+                          ]}
+                        >
+                          Detalles
+                        </Text>
                       </TouchableOpacity>
 
                       <TouchableOpacity
-                        style={s.viewBtn}
+                        style={[
+                          s.viewBtn,
+                          { backgroundColor: colors.ecoMain },
+                        ]}
                         onPress={() => {
                           // futuro: centrar mapa en este punto
                         }}
@@ -215,7 +328,6 @@ const s = StyleSheet.create({
     width: 260,
     height: 260,
     borderRadius: 130,
-    backgroundColor: 'rgba(94,168,122,0.18)',
     top: -80,
     right: -60,
   },
@@ -224,7 +336,6 @@ const s = StyleSheet.create({
     width: 220,
     height: 220,
     borderRadius: 110,
-    backgroundColor: 'rgba(44,95,63,0.25)',
     bottom: -60,
     left: -60,
   },
@@ -233,13 +344,12 @@ const s = StyleSheet.create({
     width: 160,
     height: 160,
     borderRadius: 80,
-    backgroundColor: 'rgba(168,217,188,0.18)',
     top: 220,
     left: 10,
   },
   scroll: {
     flexGrow: 1,
-    paddingTop: spacing.sm,    // como history/favorites
+    paddingTop: spacing.sm, // como history/favorites
     paddingBottom: spacing.xl,
     paddingHorizontal: spacing.md,
   },
@@ -254,7 +364,7 @@ const s = StyleSheet.create({
     alignItems: 'center',
     marginBottom: spacing.md,
     justifyContent: 'space-between',
-    marginTop: -4, // lo sube un poquito
+    marginTop: -4,
   },
   backBtn: {
     flexDirection: 'row',

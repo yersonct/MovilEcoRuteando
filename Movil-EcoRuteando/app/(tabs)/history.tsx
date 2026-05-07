@@ -15,6 +15,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { spacing, colors } from '../../src/shared/theme';
 import { useAuth } from '../../src/shared/store/AuthContext';
+import { useThemeMode } from '../../src/shared/store/ThemeContext';
 
 const MOCK_TRIPS = [
   {
@@ -47,22 +48,26 @@ export default function HistoryScreen() {
   const router = useRouter();
   const { auth } = useAuth();
   const userEmail = auth.email ?? 'usuario@ecoruteando.com';
+  const { theme } = useThemeMode();
+  const isDark = theme === 'dark';
 
   const insets = useSafeAreaInsets();
 
   const handleExportPDF = () => {
-    // Aquí luego conectas tu lógica real de exportación a PDF
     console.log('Exportar historial a PDF');
   };
 
   const handleExportExcel = () => {
-    // Aquí luego conectas tu lógica real de exportación a Excel
     console.log('Exportar historial a Excel');
   };
 
   return (
     <LinearGradient
-      colors={['#1a3d2b', '#2c5f3f', '#4a8f65']}
+      colors={
+        isDark
+          ? ['#020617', '#022c22', '#064e3b']
+          : ['#1a3d2b', '#2c5f3f', '#4a8f65']
+      }
       style={s.bg}
       start={{ x: 0.1, y: 0 }}
       end={{ x: 0.9, y: 1 }}
@@ -76,9 +81,36 @@ export default function HistoryScreen() {
         ]}
       >
         {/* burbujas de fondo */}
-        <View style={s.circle1} />
-        <View style={s.circle2} />
-        <View style={s.circle3} />
+        <View
+          style={[
+            s.circle1,
+            {
+              backgroundColor: isDark
+                ? 'rgba(34,197,94,0.16)'
+                : 'rgba(94,168,122,0.18)',
+            },
+          ]}
+        />
+        <View
+          style={[
+            s.circle2,
+            {
+              backgroundColor: isDark
+                ? 'rgba(15,118,110,0.3)'
+                : 'rgba(44,95,63,0.25)',
+            },
+          ]}
+        />
+        <View
+          style={[
+            s.circle3,
+            {
+              backgroundColor: isDark
+                ? 'rgba(45,212,191,0.18)'
+                : 'rgba(168,217,188,0.18)',
+            },
+          ]}
+        />
 
         <ScrollView
           contentContainerStyle={s.scroll}
@@ -102,7 +134,14 @@ export default function HistoryScreen() {
 
               <View style={s.headerTextBlock}>
                 <Text style={s.title}>Historial de trayectos</Text>
-                <Text style={s.subtitle}>{userEmail}</Text>
+                <Text
+                  style={[
+                    s.subtitle,
+                    { color: isDark ? 'rgba(226,232,240,0.9)' : 'rgba(226,232,240,0.9)' },
+                  ]}
+                >
+                  {userEmail}
+                </Text>
               </View>
             </View>
 
@@ -110,27 +149,79 @@ export default function HistoryScreen() {
             <View style={s.topRow}>
               {/* Resumen rápido */}
               <View style={s.summaryRow}>
-                <View style={s.summaryCard}>
+                <View
+                  style={[
+                    s.summaryCard,
+                    {
+                      backgroundColor: isDark
+                        ? 'rgba(15,23,42,0.98)'
+                        : 'rgba(249,250,251,0.96)',
+                      borderColor: isDark
+                        ? 'rgba(148,163,184,0.6)'
+                        : 'rgba(148,163,184,0.45)',
+                    },
+                  ]}
+                >
                   <Ionicons
                     name="trail-sign-outline"
                     size={18}
                     color="#047857"
                   />
                   <View style={{ flex: 1 }}>
-                    <Text style={s.summaryLabel}>Trayectos registrados</Text>
-                    <Text style={s.summaryNumber}>{MOCK_TRIPS.length}</Text>
+                    <Text
+                      style={[
+                        s.summaryLabel,
+                        { color: isDark ? '#a7f3d0' : '#047857' },
+                      ]}
+                    >
+                      Trayectos registrados
+                    </Text>
+                    <Text
+                      style={[
+                        s.summaryNumber,
+                        { color: isDark ? '#bbf7d0' : '#022c22' },
+                      ]}
+                    >
+                      {MOCK_TRIPS.length}
+                    </Text>
                   </View>
                 </View>
 
-                <View style={s.summaryCard}>
+                <View
+                  style={[
+                    s.summaryCard,
+                    {
+                      backgroundColor: isDark
+                        ? 'rgba(15,23,42,0.98)'
+                        : 'rgba(249,250,251,0.96)',
+                      borderColor: isDark
+                        ? 'rgba(148,163,184,0.6)'
+                        : 'rgba(148,163,184,0.45)',
+                    },
+                  ]}
+                >
                   <Ionicons
                     name="leaf-outline"
                     size={18}
                     color="#16a34a"
                   />
                   <View style={{ flex: 1 }}>
-                    <Text style={s.summaryLabel}>CO₂ total evitado</Text>
-                    <Text style={s.summaryNumber}>~1.0 t</Text>
+                    <Text
+                      style={[
+                        s.summaryLabel,
+                        { color: isDark ? '#a7f3d0' : '#047857' },
+                      ]}
+                    >
+                      CO₂ total evitado
+                    </Text>
+                    <Text
+                      style={[
+                        s.summaryNumber,
+                        { color: isDark ? '#bbf7d0' : '#022c22' },
+                      ]}
+                    >
+                      ~1.0 t
+                    </Text>
                   </View>
                 </View>
               </View>
@@ -150,15 +241,28 @@ export default function HistoryScreen() {
                 </TouchableOpacity>
 
                 <TouchableOpacity
-                  style={s.exportBtnExcel}
+                  style={[
+                    s.exportBtnExcel,
+                    {
+                      backgroundColor: isDark ? 'rgba(15,23,42,0.9)' : '#ecfdf5',
+                      borderColor: isDark ? '#22c55e' : '#16a34a',
+                    },
+                  ]}
                   onPress={handleExportExcel}
                 >
                   <Ionicons
                     name="download-outline"
                     size={16}
-                    color="#166534"
+                    color={isDark ? '#bbf7d0' : '#166534'}
                   />
-                  <Text style={s.exportBtnExcelText}>Exportar Excel</Text>
+                  <Text
+                    style={[
+                      s.exportBtnExcelText,
+                      { color: isDark ? '#bbf7d0' : '#166534' },
+                    ]}
+                  >
+                    Exportar Excel
+                  </Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -169,46 +273,129 @@ export default function HistoryScreen() {
                 <View key={trip.id} style={s.tripRowWrapper}>
                   {/* línea de timeline a la izquierda */}
                   <View style={s.timelineCol}>
-                    <View style={s.timelineCircle} />
+                    <View
+                      style={[
+                        s.timelineCircle,
+                        {
+                          backgroundColor: isDark ? '#022c22' : '#bbf7d0',
+                          borderColor: '#16a34a',
+                        },
+                      ]}
+                    />
                     {index < MOCK_TRIPS.length - 1 && (
-                      <View style={s.timelineLine} />
+                      <View
+                        style={[
+                          s.timelineLine,
+                          {
+                            backgroundColor: isDark
+                              ? 'rgba(34,197,94,0.8)'
+                              : 'rgba(163,230,207,0.8)',
+                          },
+                        ]}
+                      />
                     )}
                   </View>
 
                   {/* tarjeta de trayecto */}
-                  <View style={s.tripCard}>
+                  <View
+                    style={[
+                      s.tripCard,
+                      {
+                        backgroundColor: isDark
+                          ? 'rgba(15,23,42,0.98)'
+                          : 'rgba(249,250,251,0.98)',
+                        borderColor: isDark
+                          ? 'rgba(55,65,81,0.9)'
+                          : 'rgba(209,213,219,0.8)',
+                      },
+                    ]}
+                  >
                     <View style={s.tripHeaderRow}>
                       <View style={s.tripTitleBlock}>
-                        <Text style={s.tripTitle}>{trip.from}</Text>
+                        <Text
+                          style={[
+                            s.tripTitle,
+                            { color: isDark ? '#e5e7eb' : '#111827' },
+                          ]}
+                        >
+                          {trip.from}
+                        </Text>
                         <View style={s.tripArrowRow}>
                           <Ionicons
                             name="arrow-forward-outline"
                             size={14}
-                            color="#6b7280"
+                            color={isDark ? '#9ca3af' : '#6b7280'}
                           />
-                          <Text style={s.tripTitleDest}>{trip.to}</Text>
+                          <Text
+                            style={[
+                              s.tripTitleDest,
+                              { color: isDark ? '#cbd5f5' : '#4b5563' },
+                            ]}
+                          >
+                            {trip.to}
+                          </Text>
                         </View>
                       </View>
-                      <Text style={s.tripDate}>{trip.date}</Text>
+                      <Text
+                        style={[
+                          s.tripDate,
+                          { color: isDark ? '#9ca3af' : '#6b7280' },
+                        ]}
+                      >
+                        {trip.date}
+                      </Text>
                     </View>
 
                     <View style={s.tripMetaRow}>
-                      <View style={s.chip}>
+                      <View
+                        style={[
+                          s.chip,
+                          {
+                            backgroundColor: isDark ? '#022c22' : '#bbf7d0',
+                          },
+                        ]}
+                      >
                         <Ionicons
                           name="bicycle-outline"
                           size={14}
-                          color="#065f46"
+                          color="#22c55e"
                         />
-                        <Text style={s.chipText}>{trip.mode}</Text>
+                        <Text
+                          style={[
+                            s.chipText,
+                            { color: isDark ? '#bbf7d0' : '#065f46' },
+                          ]}
+                        >
+                          {trip.mode}
+                        </Text>
                       </View>
 
-                      <View style={s.co2Pill}>
+                      <View
+                        style={[
+                          s.co2Pill,
+                          {
+                            backgroundColor: isDark
+                              ? 'rgba(6,78,59,0.6)'
+                              : 'rgba(240,253,250,0.9)',
+                            borderColor: isDark
+                              ? 'rgba(45,212,191,0.9)'
+                              : 'rgba(45,212,191,0.7)',
+                          },
+                        ]}
+                      >
                         <Ionicons
                           name="cloud-outline"
                           size={14}
                           color="#16a34a"
                         />
-                        <Text style={s.co2Text}>{trip.co2}</Text>
+                        <Text
+                          style={[
+                            s.co2Text,
+                            { color: isDark ? '#bbf7d0' : '#047857' },
+                          ]}
+                        >
+                          {trip.co2}
+                        </Text>
                       </View>
                     </View>
 
@@ -217,9 +404,14 @@ export default function HistoryScreen() {
                         <Ionicons
                           name="map-outline"
                           size={14}
-                          color="#047857"
+                          color="#22c55e"
                         />
-                        <Text style={s.linkText}>
+                        <Text
+                          style={[
+                            s.linkText,
+                            { color: isDark ? '#bbf7d0' : '#047857' },
+                          ]}
+                        >
                           Ver detalles del recorrido
                         </Text>
                       </TouchableOpacity>
@@ -248,7 +440,6 @@ const s = StyleSheet.create({
     width: 260,
     height: 260,
     borderRadius: 130,
-    backgroundColor: 'rgba(94,168,122,0.18)',
     top: -80,
     right: -60,
   },
@@ -257,7 +448,6 @@ const s = StyleSheet.create({
     width: 200,
     height: 200,
     borderRadius: 100,
-    backgroundColor: 'rgba(44,95,63,0.25)',
     bottom: -60,
     left: -60,
   },
@@ -266,7 +456,6 @@ const s = StyleSheet.create({
     width: 160,
     height: 160,
     borderRadius: 80,
-    backgroundColor: 'rgba(168,217,188,0.18)',
     top: 220,
     left: 10,
   },
@@ -319,7 +508,6 @@ const s = StyleSheet.create({
     textAlign: 'right',
   },
 
-  /* nueva fila top: resumen + export */
   topRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',

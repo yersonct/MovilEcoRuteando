@@ -23,7 +23,7 @@ export default function GuestScreen() {
   const isDark = theme === 'dark';
 
   const bgGradient = isDark
-    ? ['#022c22', '#064e3b', '#14532d']
+    ? ['#020617', '#022c22', '#064e3b']
     : ['#1a3d2b', '#2c5f3f', '#4a8f65'];
 
   return (
@@ -60,18 +60,43 @@ export default function GuestScreen() {
           {/* Título e intro */}
           <View style={s.hero}>
             <Text style={s.heroTitle}>Modo invitado</Text>
-            <Text style={s.heroSubtitle}>
+            <Text
+              style={[
+                s.heroSubtitle,
+                { color: isDark ? '#e5e7eb' : '#374151' },
+              ]}
+            >
               Explora cómo funciona EcoRuteando con una ruta ecológica de ejemplo.
               Para ver tus propias rutas en tiempo real, crea una cuenta gratuita.
             </Text>
           </View>
 
           {/* Ruta de ejemplo */}
-          <View style={s.card}>
-            <Text style={s.cardTitle}>
+          <View
+            style={[
+              s.card,
+              {
+                backgroundColor: isDark ? 'rgba(15,23,42,0.98)' : '#f9fafb',
+                borderColor: isDark
+                  ? 'rgba(148,163,184,0.55)'
+                  : 'rgba(148,163,184,0.35)',
+              },
+            ]}
+          >
+            <Text
+              style={[
+                s.cardTitle,
+                { color: isDark ? '#e5e7eb' : '#0f172a' },
+              ]}
+            >
               Ruta ecológica de ejemplo
             </Text>
-            <Text style={s.cardSubtitle}>
+            <Text
+              style={[
+                s.cardSubtitle,
+                { color: isDark ? '#9ca3af' : '#6b7280' },
+              ]}
+            >
               Ejemplo de trayecto combinado entre transporte público y bicicleta.
             </Text>
 
@@ -83,15 +108,36 @@ export default function GuestScreen() {
                   color="#16a34a"
                 />
                 <View style={s.routeTextBlock}>
-                  <Text style={s.routeLabel}>Origen</Text>
-                  <Text style={s.routeValue}>
+                  <Text
+                    style={[
+                      s.routeLabel,
+                      { color: isDark ? '#9ca3af' : '#6b7280' },
+                    ]}
+                  >
+                    Origen
+                  </Text>
+                  <Text
+                    style={[
+                      s.routeValue,
+                      { color: isDark ? '#e5e7eb' : '#111827' },
+                    ]}
+                  >
                     Parque Santander, Neiva
                   </Text>
                 </View>
               </View>
 
               <View style={s.routeConnector}>
-                <View style={s.routeLine} />
+                <View
+                  style={[
+                    s.routeLine,
+                    {
+                      backgroundColor: isDark
+                        ? 'rgba(148,163,184,0.7)'
+                        : 'rgba(148,163,184,0.8)',
+                    },
+                  ]}
+                />
                 <Ionicons
                   name="bicycle-outline"
                   size={18}
@@ -103,11 +149,23 @@ export default function GuestScreen() {
                 <Ionicons
                   name="location-outline"
                   size={16}
-                  color="#0f172a"
+                  color={isDark ? '#e5e7eb' : '#0f172a'}
                 />
                 <View style={s.routeTextBlock}>
-                  <Text style={s.routeLabel}>Destino</Text>
-                  <Text style={s.routeValue}>
+                  <Text
+                    style={[
+                      s.routeLabel,
+                      { color: isDark ? '#9ca3af' : '#6b7280' },
+                    ]}
+                  >
+                    Destino
+                  </Text>
+                  <Text
+                    style={[
+                      s.routeValue,
+                      { color: isDark ? '#e5e7eb' : '#111827' },
+                    ]}
+                  >
                     Universidad Surcolombiana
                   </Text>
                 </View>
@@ -119,17 +177,31 @@ export default function GuestScreen() {
                 <Ionicons
                   name="time-outline"
                   size={16}
-                  color="#6b7280"
+                  color={isDark ? '#9ca3af' : '#6b7280'}
                 />
-                <Text style={s.metaText}>28 min aprox.</Text>
+                <Text
+                  style={[
+                    s.metaText,
+                    { color: isDark ? '#d1d5db' : '#6b7280' },
+                  ]}
+                >
+                  28 min aprox.
+                </Text>
               </View>
               <View style={s.metaItem}>
                 <Ionicons
                   name="walk-outline"
                   size={16}
-                  color="#6b7280"
+                  color={isDark ? '#9ca3af' : '#6b7280'}
                 />
-                <Text style={s.metaText}>7.2 km</Text>
+                <Text
+                  style={[
+                    s.metaText,
+                    { color: isDark ? '#d1d5db' : '#6b7280' },
+                  ]}
+                >
+                  7.2 km
+                </Text>
               </View>
               <View style={s.metaItem}>
                 <Ionicons
@@ -137,22 +209,56 @@ export default function GuestScreen() {
                   size={16}
                   color="#16a34a"
                 />
-                <Text style={s.metaText}>34% menos CO₂</Text>
+                <Text
+                  style={[
+                    s.metaText,
+                    { color: isDark ? '#bbf7d0' : '#15803d' },
+                  ]}
+                >
+                  34% menos CO₂
+                </Text>
               </View>
             </View>
           </View>
 
           {/* Mapa demo */}
-          <View style={s.card}>
-            <Text style={s.cardTitle}>
+          <View
+            style={[
+              s.card,
+              {
+                backgroundColor: isDark ? 'rgba(15,23,42,0.98)' : '#f9fafb',
+                borderColor: isDark
+                  ? 'rgba(148,163,184,0.55)'
+                  : 'rgba(148,163,184,0.35)',
+              },
+            ]}
+          >
+            <Text
+              style={[
+                s.cardTitle,
+                { color: isDark ? '#e5e7eb' : '#0f172a' },
+              ]}
+            >
               Vista del mapa (demo)
             </Text>
-            <Text style={s.cardSubtitle}>
+            <Text
+              style={[
+                s.cardSubtitle,
+                { color: isDark ? '#9ca3af' : '#6b7280' },
+              ]}
+            >
               En modo invitado verás un mapa de ejemplo. Al registrarte podrás
               calcular rutas reales sobre el mapa.
             </Text>
 
-            <View style={s.mapWrapper}>
+            <View
+              style={[
+                s.mapWrapper,
+                {
+                  backgroundColor: isDark ? '#020617' : '#020617',
+                },
+              ]}
+            >
               <Image
                 source={{
                   uri: 'https://i.pinimg.com/736x/29/66/90/296690281362a86d5e6a5caa2da141bd.jpg',
@@ -164,28 +270,65 @@ export default function GuestScreen() {
           </View>
 
           {/* CTA */}
-          <View style={s.ctaCard}>
-            <Text style={s.ctaTitle}>
+          <View
+            style={[
+              s.ctaCard,
+              {
+                backgroundColor: isDark
+                  ? 'rgba(15,118,110,0.22)'
+                  : 'rgba(223,238,227,0.96)',
+              },
+            ]}
+          >
+            <Text
+              style={[
+                s.ctaTitle,
+                { color: isDark ? '#e5e7eb' : '#0f172a' },
+              ]}
+            >
               Da el siguiente paso hacia una movilidad más verde
             </Text>
-            <Text style={s.ctaText}>
+            <Text
+              style={[
+                s.ctaText,
+                { color: isDark ? '#e5e7eb' : '#0f172a' },
+              ]}
+            >
               Crea tu cuenta y empieza a planear rutas ecológicas, ver tu impacto
               en CO₂ y acceder a todas las funciones de EcoRuteando.
             </Text>
 
             <View style={s.ctaButtonsRow}>
               <TouchableOpacity
-                style={s.primaryBtn}
+                style={[
+                  s.primaryBtn,
+                  {
+                    backgroundColor: isDark ? '#111827' : '#1f2937',
+                  },
+                ]}
                 onPress={() => router.push('/(auth)/register')}
               >
                 <Text style={s.primaryBtnText}>Crear cuenta</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
-                style={s.secondaryBtn}
+                style={[
+                  s.secondaryBtn,
+                  {
+                    backgroundColor: isDark ? 'transparent' : '#f9fafb',
+                    borderColor: isDark ? '#e5e7eb' : '#1f2937',
+                  },
+                ]}
                 onPress={() => router.push('/(auth)/login')}
               >
-                <Text style={s.secondaryBtnText}>Iniciar sesión</Text>
+                <Text
+                  style={[
+                    s.secondaryBtnText,
+                    { color: isDark ? '#e5e7eb' : '#1f2937' },
+                  ]}
+                >
+                  Iniciar sesión
+                </Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -198,12 +341,11 @@ export default function GuestScreen() {
 const s = StyleSheet.create({
   bg: {
     flex: 1,
-    // más aire arriba en móvil para despegar del borde
     paddingTop: Platform.OS === 'web' ? 24 : 28,
   },
   header: {
     paddingHorizontal: spacing.md,
-    paddingTop: spacing.lg,     // baja logo + título + X
+    paddingTop: spacing.lg,
     paddingBottom: spacing.sm,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -231,7 +373,7 @@ const s = StyleSheet.create({
   scroll: {
     paddingHorizontal: spacing.md,
     paddingBottom: spacing.xl,
-    paddingTop: spacing.sm,    // separa header del título “Modo invitado”
+    paddingTop: spacing.sm,
   },
   wrapper: {
     width: '100%',
