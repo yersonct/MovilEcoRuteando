@@ -9,8 +9,6 @@ import {
   Modal,
   Animated,
   Easing,
-  NativeScrollEvent,
-  NativeSyntheticEvent,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
@@ -25,8 +23,10 @@ import { useLanguage } from '../src/shared/store/LanguageContext';
 import { useThemeMode } from '../src/shared/store/ThemeContext';
 
 const LANGS = [
-  { code: 'es', label: 'Español', tag: 'CO' },
-  { code: 'en', label: 'English', tag: 'US' },
+  { code: 'es', label: 'Español', tag: 'ES' },
+  { code: 'en', label: 'English', tag: 'EN' },
+  { code: 'fr', label: 'Français', tag: 'FR' },
+  { code: 'pt', label: 'Português', tag: 'PT' },
 ];
 
 export default function LandingScreen() {
@@ -40,7 +40,6 @@ export default function LandingScreen() {
   const heroOpacity = useRef(new Animated.Value(0)).current;
   const heroTranslateY = useRef(new Animated.Value(20)).current;
 
-  // refs para scroll interno
   const scrollRef = useRef<ScrollView | null>(null);
   const featuresRef = useRef<View | null>(null);
   const whyRef = useRef<View | null>(null);
@@ -65,7 +64,7 @@ export default function LandingScreen() {
         useNativeDriver: true,
       }),
     ]).start();
-  }, []);
+  }, [heroOpacity, heroTranslateY]);
 
   const scrollToY = (y: number) => {
     if (scrollRef.current) {
@@ -75,7 +74,7 @@ export default function LandingScreen() {
 
   const handleLayoutFeatures = () => {
     featuresRef.current?.measure((x, y, w, h, px, py) => {
-      setFeaturesY(py - 80); // un poco arriba para que quede bonito
+      setFeaturesY(py - 80);
     });
   };
 
@@ -143,7 +142,7 @@ export default function LandingScreen() {
         }}
         contentContainerStyle={{
           paddingBottom: spacing.xl,
-          paddingTop: 72,
+          paddingTop: 80,
         }}
         showsVerticalScrollIndicator={false}
       >
@@ -180,7 +179,7 @@ export default function LandingScreen() {
               <TouchableOpacity
                 style={s.heroBtnSecondary}
                 activeOpacity={0.9}
-                onPress={() => scrollToY(joinY || 0)}
+                onPress={() => router.push('/(auth)/guest')}
               >
                 <Text style={s.heroBtnSecondaryText}>
                   {t('landing.guestButton')}
@@ -190,7 +189,9 @@ export default function LandingScreen() {
           </Animated.View>
         </LinearGradient>
 
-        {/* Características (Movilidad inteligente) */}
+
+
+        {/* Características */}
         <View
           ref={featuresRef}
           onLayout={handleLayoutFeatures}
@@ -333,9 +334,10 @@ export default function LandingScreen() {
             </View>
 
             <ScrollView
-              contentContainerStyle={{ paddingBottom: 24 }}
+              contentContainerStyle={{ paddingBottom: 24, flexGrow: 1 }}
               showsVerticalScrollIndicator={false}
             >
+              {/* Navegación principal */}
               <View style={s.drawerSection}>
                 <DrawerItem
                   label="Características"
@@ -366,6 +368,7 @@ export default function LandingScreen() {
                 />
               </View>
 
+              {/* Idioma */}
               <View style={s.drawerSection}>
                 <Text style={s.drawerSubtitle}>
                   {t('landing.drawerLanguage') ?? 'IDIOMA'}
@@ -405,7 +408,12 @@ export default function LandingScreen() {
                 </View>
               </View>
 
-              <View style={s.drawerSection}>
+              {/* Acceso rápido */}
+              <View style={[s.drawerSection, s.drawerBottomSection]}>
+                <Text style={s.drawerSubtitle}>
+                  {t('landing.drawerAccess') ?? 'ACCESO RÁPIDO'}
+                </Text>
+
                 <TouchableOpacity
                   style={s.drawerPrimary}
                   onPress={() => {
@@ -413,8 +421,14 @@ export default function LandingScreen() {
                     router.push('/(auth)/register');
                   }}
                 >
+                  <Ionicons
+                    name="person-add-outline"
+                    size={18}
+                    color="#f9fafb"
+                    style={{ marginRight: 6 }}
+                  />
                   <Text style={s.drawerPrimaryText}>
-                    {t('auth.registerButton') ?? 'Registrarse →'}
+                    {t('auth.registerButton') ?? 'Registrarse'}
                   </Text>
                 </TouchableOpacity>
 
@@ -425,6 +439,12 @@ export default function LandingScreen() {
                     router.push('/(auth)/login');
                   }}
                 >
+                  <Ionicons
+                    name="log-in-outline"
+                    size={18}
+                    color="#0f172a"
+                    style={{ marginRight: 6 }}
+                  />
                   <Text style={s.drawerSecondaryText}>
                     {t('auth.loginButton') ?? 'Iniciar sesión'}
                   </Text>
@@ -434,9 +454,15 @@ export default function LandingScreen() {
                   style={s.drawerGhost}
                   onPress={() => {
                     setMenuOpen(false);
-                    scrollToY(joinY || 0);
+                    router.push('/(auth)/guest');
                   }}
                 >
+                  <Ionicons
+                    name="walk-outline"
+                    size={18}
+                    color="#15803d"
+                    style={{ marginRight: 6 }}
+                  />
                   <Text style={s.drawerGhostText}>
                     {t('landing.guestButton') ?? 'Modo invitado'}
                   </Text>
@@ -487,12 +513,12 @@ function DrawerItem({
 const s = StyleSheet.create({
   fixedHeader: {
     position: 'absolute',
-    top: 0,
+    top: 8,
     left: 0,
     right: 0,
     height: 72,
     paddingHorizontal: spacing.lg,
-    paddingTop: 18,
+    paddingTop: 12,
     paddingBottom: 8,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -748,24 +774,30 @@ const s = StyleSheet.create({
   drawerSection: {
     marginBottom: spacing.lg,
   },
+  drawerBottomSection: {
+    marginTop: 'auto',
+  },
+
   drawerItem: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    paddingVertical: 10,
+    paddingVertical: 12,
   },
   drawerItemText: {
     fontFamily: 'Times New Roman',
-    fontSize: 14,
+    fontSize: 16,
     color: '#0f172a',
   },
+
   drawerSubtitle: {
     fontFamily: 'Times New Roman',
-    fontSize: 11,
+    fontSize: 12,
     color: '#94a3b8',
     letterSpacing: 1,
-    marginBottom: 8,
+    marginBottom: 10,
   },
+
   langGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -775,8 +807,8 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
     borderRadius: 999,
     borderWidth: 1,
     borderColor: '#e2e8f0',
@@ -788,52 +820,58 @@ const s = StyleSheet.create({
   },
   langCode: {
     fontFamily: 'Times New Roman',
-    fontSize: 11,
+    fontSize: 12,
     color: '#64748b',
   },
   langCodeActive: { color: '#064e3b' },
   langLabel: {
     fontFamily: 'Times New Roman',
-    fontSize: 11,
+    fontSize: 13,
     color: '#64748b',
   },
   langLabelActive: { color: '#064e3b' },
 
   drawerPrimary: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
     borderRadius: 999,
     backgroundColor: '#16a34a',
     paddingVertical: 11,
-    alignItems: 'center',
     marginBottom: 8,
   },
   drawerPrimaryText: {
     fontFamily: 'Times New Roman',
-    fontSize: 14,
+    fontSize: 15,
     color: '#f9fafb',
   },
   drawerSecondary: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
     borderRadius: 999,
     backgroundColor: '#ffffff',
     paddingVertical: 10,
-    alignItems: 'center',
     borderWidth: 1,
     borderColor: '#e2e8f0',
     marginBottom: 8,
   },
   drawerSecondaryText: {
     fontFamily: 'Times New Roman',
-    fontSize: 13,
+    fontSize: 14,
     color: '#0f172a',
   },
   drawerGhost: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
     borderRadius: 999,
     backgroundColor: '#ecfdf5',
     paddingVertical: 10,
-    alignItems: 'center',
   },
   drawerGhostText: {
     fontFamily: 'Times New Roman',
-    fontSize: 13,
+    fontSize: 14,
     color: '#15803d',
   },
 });

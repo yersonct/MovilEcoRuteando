@@ -21,6 +21,7 @@ import { colors, spacing } from '../../src/shared/theme';
 import { LogoCircle } from '../../src/shared/components/landing/LogoCircle';
 import { useLanguage } from '../../src/shared/store/LanguageContext';
 import { useThemeMode } from '../../src/shared/store/ThemeContext';
+import { useAuth } from '../../src/shared/store/AuthContext';
 
 const validateEmail = (v: string) =>
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
@@ -29,6 +30,7 @@ export default function LoginScreen() {
   const router = useRouter();
   const { t } = useLanguage();
   const { theme } = useThemeMode();
+  const { setAuth } = useAuth();
   const isDark = theme === 'dark';
 
   const [email, setEmail] = useState('');
@@ -78,25 +80,26 @@ export default function LoginScreen() {
         }),
       ])
     ).start();
-  }, []);
+  }, [fadeIn, slideUp, logoScale, logoPulse]);
 
   const validate = () => {
     const e: typeof errors = {};
-    if (!email)
-      e.email =
-        t('auth.emailRequired') ?? 'El correo es requerido';
-    else if (!validateEmail(email))
-      e.email =
-        t('auth.emailInvalid') ??
-        'Ingresa un correo válido con @';
 
-    if (!password)
+    if (!email) {
+      e.email = t('auth.emailRequired') ?? 'El correo es requerido';
+    } else if (!validateEmail(email)) {
+      e.email =
+        t('auth.emailInvalid') ?? 'Ingresa un correo válido con @';
+    }
+
+    if (!password) {
       e.password =
         t('auth.passwordRequired') ??
         'La contraseña es requerida';
-    else if (password.length < 8)
+    } else if (password.length < 8) {
       e.password =
         t('auth.passwordMin') ?? 'Mínimo 8 caracteres';
+    }
 
     setErrors(e);
     return Object.keys(e).length === 0;
@@ -105,9 +108,30 @@ export default function LoginScreen() {
   const handleLogin = async () => {
     if (!validate()) return;
     setLoading(true);
+
     try {
-      await new Promise(r => setTimeout(r, 1500));
-      router.replace('/(tabs)');
+      await new Promise(r => setTimeout(r, 800));
+
+      const adminEmail = 'admin@ecoruteando.com';
+      const adminPass = 'AdminEco123';
+
+      const isAdmin =
+        email.trim().toLowerCase() === adminEmail &&
+        password === adminPass;
+
+      // Guardar email y rol en el contexto
+      setAuth({
+        email: email.trim(),
+        role: isAdmin ? 'admin' : 'user',
+      });
+
+      if (isAdmin) {
+        // Panel admin
+        router.replace('/admin/home');
+      } else {
+        // Home usuario normal
+        router.replace('/(tabs)');
+      }
     } finally {
       setLoading(false);
     }
@@ -208,7 +232,7 @@ export default function LoginScreen() {
             <View style={s.form}>
               <InputField
                 label={t('auth.emailLabel')}
-                placeholder="tucorreo@email.com"
+                placeholder="admin@ecoruteando.com"
                 keyboardType="email-address"
                 autoCapitalize="none"
                 value={email}
@@ -276,7 +300,8 @@ export default function LoginScreen() {
                 onPress={() => router.push('/(auth)/register')}
               >
                 <Text style={s.registerLink}>
-                  {t('auth.registerHere') ?? 'Regístrate aquí.'}
+                  {t('auth.registerHere') ??
+                    'Regístrate aquí.'}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -333,14 +358,12 @@ const s = StyleSheet.create({
     top: 200,
     left: 30,
   },
-
   scroll: {
     flexGrow: 1,
     alignItems: 'center',
     paddingVertical: spacing.xxl,
     paddingHorizontal: spacing.md,
   },
-
   logoSection: { alignItems: 'center', marginBottom: spacing.xl },
   logoRing: {
     padding: 4,
@@ -367,7 +390,6 @@ const s = StyleSheet.create({
     color: 'rgba(255,255,255,0.75)',
     marginTop: 4,
   },
-
   card: {
     width: '100%',
     maxWidth: 400,
@@ -377,7 +399,6 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.6)',
   },
-
   backBtn: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -389,7 +410,6 @@ const s = StyleSheet.create({
     fontSize: 14,
     color: colors.ecoMain,
   },
-
   title: {
     fontFamily: 'Times New Roman',
     fontSize: 24,
@@ -404,9 +424,7 @@ const s = StyleSheet.create({
     textAlign: 'center',
     marginBottom: spacing.lg,
   },
-
   form: { marginBottom: spacing.sm },
-
   forgotRow: {
     alignItems: 'flex-end',
     marginBottom: spacing.md,
@@ -417,12 +435,10 @@ const s = StyleSheet.create({
     fontSize: 13,
     color: colors.ecoMain,
   },
-
   btnPrimary: {
     width: '100%',
     marginBottom: spacing.md,
   },
-
   divider: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -439,14 +455,12 @@ const s = StyleSheet.create({
     fontSize: 12,
     color: colors.textMuted,
   },
-
   socialRow: {
     flexDirection: 'row',
     justifyContent: 'center',
     gap: spacing.md,
     marginVertical: spacing.md,
   },
-
   registerRow: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -463,7 +477,6 @@ const s = StyleSheet.create({
     fontSize: 14,
     color: colors.ecoMain,
   },
-
   guestBtn: {
     flexDirection: 'row',
     alignItems: 'center',

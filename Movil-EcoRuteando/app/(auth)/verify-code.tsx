@@ -12,7 +12,7 @@ import {
   Animated,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 
 import { colors, spacing } from '../../src/shared/theme';
@@ -20,12 +20,17 @@ import { LogoCircle } from '../../src/shared/components/landing/LogoCircle';
 import { GradientButton } from '../../src/shared/components/ui/GradientButton';
 import { useThemeMode } from '../../src/shared/store/ThemeContext';
 import { useLanguage } from '../../src/shared/store/LanguageContext';
+import { useAuth } from '../../src/shared/store/AuthContext';
 
 export default function VerifyCodeScreen() {
   const router = useRouter();
   const { theme } = useThemeMode();
   const { t } = useLanguage();
+  const { setAuth } = useAuth();
   const isDark = theme === 'dark';
+
+  // email que viene desde el registro: /verify-code?email=algo@mail.com
+  const { email } = useLocalSearchParams<{ email?: string }>();
 
   const [code, setCode] = useState(['', '', '', '']);
   const [loading, setLoading] = useState(false);
@@ -72,6 +77,15 @@ export default function VerifyCodeScreen() {
     try {
       // aquí iría llamada a API real
       await new Promise(r => setTimeout(r, 1500));
+
+      // si tenemos email (desde el registro) lo guardamos en el contexto
+      if (email) {
+        setAuth({
+          email: String(email),
+          role: 'user',
+        });
+      }
+
       router.replace('/(tabs)');
     } finally {
       setLoading(false);
@@ -264,7 +278,7 @@ const s = StyleSheet.create({
     gap: spacing.sm,
   },
   codeInput: {
-    flex: 1,
+    width: 52,
     height: 56,
     borderRadius: 16,
     borderWidth: 1,

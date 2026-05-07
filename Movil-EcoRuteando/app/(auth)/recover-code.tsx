@@ -178,7 +178,7 @@ export default function RecoverCodeScreen() {
               {email ? `(${String(email)}).` : ''}
             </Text>
 
-            {/* Inputs de código, centrados y sin sobresalir */}
+            {/* Inputs de código más pequeños */}
             <View style={s.codeRow}>
               {code.map((v, i) => (
                 <TextInput
@@ -392,19 +392,19 @@ const s = StyleSheet.create({
     marginBottom: spacing.md,
   },
   codeInput: {
-    width: 44,
-    height: 52,
-    borderRadius: 16,
+    width: 36,
+    height: 44,
+    borderRadius: 12,
     borderWidth: 1,
     borderColor: '#d9e8dd',
     backgroundColor: '#fbfdfb',
     fontFamily: 'Times New Roman',
-    fontSize: 20,
+    fontSize: 18,
     color: '#0f172a',
     textAlignVertical: 'center',
     shadowColor: '#000',
     shadowOpacity: 0.03,
-    shadowRadius: 6,
+    shadowRadius: 4,
     shadowOffset: { width: 0, height: 2 },
   },
   error: {
