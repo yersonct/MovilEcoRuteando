@@ -17,6 +17,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { spacing } from '../../src/shared/theme';
 import { useThemeMode } from '../../src/shared/store/ThemeContext';
+import { useLanguage } from '../../src/shared/store/LanguageContext';
 
 type Mode = 'bus' | 'bike' | 'combined' | 'taxi';
 
@@ -27,6 +28,7 @@ export default function PlanRouteScreen() {
   const [mode, setMode] = useState<Mode>('combined');
 
   const insets = useSafeAreaInsets();
+  const { t } = useLanguage();
 
   return (
     <LinearGradient
@@ -43,11 +45,10 @@ export default function PlanRouteScreen() {
         style={[
           s.safeArea,
           {
-            paddingTop: insets.top, // solo safe area
+            paddingTop: insets.top,
           },
         ]}
       >
-        {/* burbujas de fondo */}
         <View style={s.circle1} />
         <View style={s.circle2} />
         <View style={s.circle3} />
@@ -58,7 +59,7 @@ export default function PlanRouteScreen() {
           showsVerticalScrollIndicator={false}
         >
           <View style={s.wrapper}>
-            {/* Header con botón atrás */}
+            {/* Header */}
             <View style={s.headerRow}>
               <TouchableOpacity
                 style={s.backBtn}
@@ -74,10 +75,11 @@ export default function PlanRouteScreen() {
 
               <View style={s.headerTextBlock}>
                 <Text style={s.title}>
-                  Planear ruta ecológica
+                  {t('planRoute.title')}
                 </Text>
+
                 <Text style={s.subtitle}>
-                  Define tu trayecto y el tipo de transporte sostenible que quieres usar.
+                  {t('planRoute.subtitle')}
                 </Text>
               </View>
 
@@ -93,7 +95,7 @@ export default function PlanRouteScreen() {
             {/* Formulario */}
             <View style={s.card}>
               <Text style={s.sectionTitle}>
-                Datos del trayecto
+                {t('planRoute.routeDataTitle')}
               </Text>
 
               {/* Origen */}
@@ -103,10 +105,14 @@ export default function PlanRouteScreen() {
                   size={18}
                   color="#16a34a"
                 />
+
                 <View style={s.inputBlock}>
-                  <Text style={s.inputLabel}>Origen</Text>
+                  <Text style={s.inputLabel}>
+                    {t('planRoute.origin')}
+                  </Text>
+
                   <TextInput
-                    placeholder="Ej: Parque Central"
+                    placeholder={t('planRoute.originPlaceholder')}
                     placeholderTextColor="#9ca3af"
                     style={s.input}
                   />
@@ -122,10 +128,14 @@ export default function PlanRouteScreen() {
                   size={18}
                   color="#0f172a"
                 />
+
                 <View style={s.inputBlock}>
-                  <Text style={s.inputLabel}>Destino</Text>
+                  <Text style={s.inputLabel}>
+                    {t('planRoute.destination')}
+                  </Text>
+
                   <TextInput
-                    placeholder="Ej: Universidad Surcolombiana"
+                    placeholder={t('planRoute.destinationPlaceholder')}
                     placeholderTextColor="#9ca3af"
                     style={s.input}
                   />
@@ -134,31 +144,35 @@ export default function PlanRouteScreen() {
 
               <View style={s.separator} />
 
-              {/* Tipo de transporte ecológico */}
+              {/* Transporte */}
               <Text style={[s.inputLabel, { marginTop: spacing.sm }]}>
-                Tipo de transporte ecológico
+                {t('planRoute.transportType')}
               </Text>
+
               <View style={s.modeRow}>
                 <ModeChip
-                  label="Transporte público"
+                  label={t('planRoute.publicTransport')}
                   icon="bus-outline"
                   active={mode === 'bus'}
                   onPress={() => setMode('bus')}
                 />
+
                 <ModeChip
-                  label="Bicicleta"
+                  label={t('planRoute.bicycle')}
                   icon="bicycle-outline"
                   active={mode === 'bike'}
                   onPress={() => setMode('bike')}
                 />
+
                 <ModeChip
-                  label="Combinado (bus + bici)"
+                  label={t('planRoute.combined')}
                   icon="shuffle-outline"
                   active={mode === 'combined'}
                   onPress={() => setMode('combined')}
                 />
+
                 <ModeChip
-                  label="Taxi"
+                  label={t('planRoute.taxi')}
                   icon="car-outline"
                   active={mode === 'taxi'}
                   onPress={() => setMode('taxi')}
@@ -171,16 +185,17 @@ export default function PlanRouteScreen() {
                   size={18}
                   color="#f9fafb"
                 />
+
                 <Text style={s.primaryBtnText}>
-                  Calcular ruta ecológica
+                  {t('planRoute.calculateButton')}
                 </Text>
               </TouchableOpacity>
             </View>
 
-            {/* Mapa del trayecto */}
+            {/* Mapa */}
             <View style={s.card}>
               <Text style={s.sectionTitle}>
-                Mapa del trayecto
+                {t('planRoute.mapTitle')}
               </Text>
 
               <View style={s.mapWrapper}>
@@ -194,10 +209,10 @@ export default function PlanRouteScreen() {
               </View>
             </View>
 
-            {/* Resumen ecológico */}
+            {/* Resumen */}
             <View style={s.card}>
               <Text style={s.sectionTitle}>
-                Resumen ecológico (ejemplo)
+                {t('planRoute.ecoSummaryTitle')}
               </Text>
 
               <View style={s.statsRow}>
@@ -207,23 +222,28 @@ export default function PlanRouteScreen() {
                     size={18}
                     color="#4b5563"
                   />
+
                   <View>
                     <Text style={s.statLabelStrong}>
-                      Tiempo estimado
+                      {t('planRoute.estimatedTime')}
                     </Text>
+
                     <Text style={s.statValue}>32 min</Text>
                   </View>
                 </View>
+
                 <View style={s.statItem}>
                   <Ionicons
                     name="swap-vertical-outline"
                     size={18}
                     color="#4b5563"
                   />
+
                   <View>
                     <Text style={s.statLabelStrong}>
-                      Distancia
+                      {t('planRoute.distance')}
                     </Text>
+
                     <Text style={s.statValue}>8.4 km</Text>
                   </View>
                 </View>
@@ -236,23 +256,28 @@ export default function PlanRouteScreen() {
                     size={18}
                     color="#16a34a"
                   />
+
                   <View>
                     <Text style={s.statLabelStrong}>
-                      CO₂ evitado
+                      {t('planRoute.avoidedCO2')}
                     </Text>
+
                     <Text style={s.statValue}>≈ 1.2 kg</Text>
                   </View>
                 </View>
+
                 <View style={s.statItem}>
                   <Ionicons
                     name="bicycle-outline"
                     size={18}
                     color="#16a34a"
                   />
+
                   <View>
                     <Text style={s.statLabelStrong}>
-                      Tramo en bicicleta
+                      {t('planRoute.bikeSection')}
                     </Text>
+
                     <Text style={s.statValue}>3.1 km</Text>
                   </View>
                 </View>

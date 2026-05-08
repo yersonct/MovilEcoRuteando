@@ -1,439 +1,368 @@
 // app/(tabs)/profile.tsx
-import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  TextInput,
-  Platform,
-  Image,
-} from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
-import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+  import React, { useState } from 'react';
+  import {
+    View,
+    Text,
+    StyleSheet,
+    ScrollView,
+    TouchableOpacity,
+    TextInput,
+    Platform,
+    Image,
+  } from 'react-native';
+  import { LinearGradient } from 'expo-linear-gradient';
+  import { useRouter } from 'expo-router';
+  import { Ionicons } from '@expo/vector-icons';
+  import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+  import { useLanguage } from '../../src/shared/store/LanguageContext';
 
-import { useThemeMode } from '../../src/shared/store/ThemeContext';
-import { useAuth } from '../../src/shared/store/AuthContext';
-import { colors, spacing } from '../../src/shared/theme';
+  import { useThemeMode } from '../../src/shared/store/ThemeContext';
+  import { useAuth } from '../../src/shared/store/AuthContext';
+  import { colors, spacing } from '../../src/shared/theme';
 
-type TabKey = 'personal' | 'security' | 'support';
+  type TabKey = 'personal' | 'security' | 'support';
 
-export default function ProfileScreen() {
-  const router = useRouter();
-  const { theme, toggleTheme } = useThemeMode();
-  const { auth } = useAuth();
-  const isDark = theme === 'dark';
+  export default function ProfileScreen() {
+    const router = useRouter();
+    const { theme, toggleTheme } = useThemeMode();
+    const { auth } = useAuth();
+    const { t } = useLanguage();
+    
+    const isDark = theme === 'dark';
 
-  const [activeTab, setActiveTab] = useState<TabKey>('personal');
+    const [activeTab, setActiveTab] = useState<TabKey>('personal');
 
-  const [fullName, setFullName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [city, setCity] = useState('');
-  const [birthdate, setBirthdate] = useState('');
-  const [bio, setBio] = useState('');
-  const [documentId, setDocumentId] = useState('');
-  const [gender, setGender] = useState<'m' | 'f' | 'o' | null>(null);
-  const [mainTransport, setMainTransport] = useState<
-    'bus' | 'bike' | 'walk' | 'taxi' | null
-  >(null);
+    const [fullName, setFullName] = useState('');
+    const [phone, setPhone] = useState('');
+    const [city, setCity] = useState('');
+    const [birthdate, setBirthdate] = useState('');
+    const [bio, setBio] = useState('');
+    const [documentId, setDocumentId] = useState('');
+    const [gender, setGender] = useState<'m' | 'f' | 'o' | null>(null);
+    const [mainTransport, setMainTransport] = useState<
+      'bus' | 'bike' | 'walk' | 'taxi' | null
+    >(null);
 
-  const [avatarUri, setAvatarUri] = useState<string | null>(null);
+    const [avatarUri, setAvatarUri] = useState<string | null>(null);
 
-  const [newPass, setNewPass] = useState('');
-  const [confirmPass, setConfirmPass] = useState('');
+    const [newPass, setNewPass] = useState('');
+    const [confirmPass, setConfirmPass] = useState('');
 
-  const [supportMessage, setSupportMessage] = useState('');
-  const [supportPriority, setSupportPriority] = useState<
-    'low' | 'medium' | 'high'
-  >('low');
+    const [supportMessage, setSupportMessage] = useState('');
+    const [supportPriority, setSupportPriority] = useState<
+      'low' | 'medium' | 'high'
+    >('low');
 
-  const [language, setLanguage] = useState<'es' | 'en' | 'pt'>('es');
+    const [language, setLanguage] = useState<'es' | 'en' | 'pt'>('es');
 
-  const insets = useSafeAreaInsets();
+    const insets = useSafeAreaInsets();
 
-  const handlePickAvatar = async () => {
-    setAvatarUri('https://via.placeholder.com/120.png?text=Perfil');
-  };
+    const handlePickAvatar = async () => {
+      setAvatarUri('https://via.placeholder.com/120.png?text=Perfil');
+    };
 
-  const handleSavePersonal = () => {
-    // RF5 edición de perfil
-  };
+    const handleSavePersonal = () => {
+      // RF5 edición de perfil
+    };
 
-  const handleChangePassword = () => {
-    // RF3/RF4 cambio de contraseña / seguridad
-  };
+    const handleChangePassword = () => {
+      // RF3/RF4 cambio de contraseña / seguridad
+    };
 
-  const handleSendSupport = () => {
-    // RF30 soporte técnico
-  };
+    const handleSendSupport = () => {
+      // RF30 soporte técnico
+    };
 
-  const handleExportData = (format: 'pdf' | 'excel') => {
-    // RF22/RF29 exportación de datos
-    console.log('Exportar datos', { format });
-  };
+    const handleExportData = (format: 'pdf' | 'excel') => {
+      // RF22/RF29 exportación de datos
+      console.log('Exportar datos', { format });
+    };
 
-  const handleDeleteAccount = () => {
-    // RF6 eliminación de cuenta
-  };
+    const handleDeleteAccount = () => {
+      // RF6 eliminación de cuenta
+    };
 
-  const bgGradient = isDark
-    ? ['#022c22', '#064e3b', '#052e16']
-    : ['#e0f2f1', '#d1fae5', '#ecfdf5'];
+    const bgGradient = isDark
+      ? ['#022c22', '#064e3b', '#052e16']
+      : ['#e0f2f1', '#d1fae5', '#ecfdf5'];
 
-  return (
-    <LinearGradient
-      colors={bgGradient}
-      style={s.bg}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-    >
-      <SafeAreaView
-        style={[
-          s.safeArea,
-          {
-            paddingTop: insets.top, // respeta notch
-          },
-        ]}
+    return (
+      <LinearGradient
+        colors={bgGradient}
+        style={s.bg}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
       >
-        {/* Header */}
-        <View style={[s.header, { marginTop: -4 }]}>
-          <View style={s.headerLeft}>
-            <TouchableOpacity
-              style={s.backBtn}
-              onPress={() => router.back()}
-              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-            >
-              <Ionicons
-                name="arrow-back"
-                size={20}
-                color={isDark ? '#bbf7d0' : '#065f46'}
-              />
-              <Text style={[s.backText, isDark && { color: '#bbf7d0' }]}>
-                Volver
-              </Text>
-            </TouchableOpacity>
-            <Text style={[s.screenTitle, isDark && { color: '#e5f9f0' }]}>
-              Mi perfil
-            </Text>
-          </View>
-
-          <View style={s.headerRight}>
-            <TouchableOpacity
-              style={s.themeBtn}
-              onPress={toggleTheme}
-            >
-              <Ionicons
-                name={isDark ? 'sunny-outline' : 'moon-outline'}
-                size={18}
-                color={isDark ? '#facc15' : '#0f172a'}
-              />
-            </TouchableOpacity>
-          </View>
-        </View>
-
-        {/* Badge usuario + foto */}
-        <View style={s.userSection}>
-          <TouchableOpacity
-            style={s.avatarWrapper}
-            onPress={handlePickAvatar}
-          >
-            {avatarUri ? (
-              <Image source={{ uri: avatarUri }} style={s.avatar} />
-            ) : (
-              <View style={s.avatarPlaceholder}>
-                <Ionicons
-                  name="person-outline"
-                  size={38}
-                  color={isDark ? '#e5e7eb' : '#065f46'}
-                />
-              </View>
-            )}
-            <View style={s.avatarBadge}>
-              <Ionicons
-                name="camera-outline"
-                size={14}
-                color="#ecfdf5"
-              />
-            </View>
-          </TouchableOpacity>
-
-          <View style={s.userInfo}>
-            <Text style={[s.userName, isDark && { color: '#e5e7eb' }]}>
-              {fullName || 'Usuario EcoRuteando'}
-            </Text>
-            <Text style={[s.userEmail, isDark && { color: '#9ca3af' }]}>
-              {auth.email ?? 'usuario@ecoruteando.com'}
-            </Text>
-          </View>
-        </View>
-
-        {/* Tabs */}
-        <View style={s.tabsRow}>
-          <TouchableOpacity
-            style={[s.tab, activeTab === 'personal' && s.tabActive]}
-            onPress={() => setActiveTab('personal')}
-          >
-            <Ionicons
-              name="person-outline"
-              size={16}
-              color={activeTab === 'personal' ? '#ecfdf5' : '#065f46'}
-            />
-            <Text
-              style={[
-                s.tabText,
-                activeTab === 'personal' && s.tabTextActive,
-              ]}
-            >
-              Perfil y ajustes
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={[s.tab, activeTab === 'security' && s.tabActive]}
-            onPress={() => setActiveTab('security')}
-          >
-            <Ionicons
-              name="shield-checkmark-outline"
-              size={16}
-              color={activeTab === 'security' ? '#ecfdf5' : '#065f46'}
-            />
-            <Text
-              style={[
-                s.tabText,
-                activeTab === 'security' && s.tabTextActive,
-              ]}
-            >
-              Seguridad
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={[s.tab, activeTab === 'support' && s.tabActive]}
-            onPress={() => setActiveTab('support')}
-          >
-            <Ionicons
-              name="chatbubbles-outline"
-              size={16}
-              color={activeTab === 'support' ? '#ecfdf5' : '#065f46'}
-            />
-            <Text
-              style={[
-                s.tabText,
-                activeTab === 'support' && s.tabTextActive,
-              ]}
-            >
-              Soporte
-            </Text>
-          </TouchableOpacity>
-        </View>
-
-        {/* Contenido */}
-        <ScrollView
-          style={{ flex: 1 }}
-          contentContainerStyle={s.scroll}
-          showsVerticalScrollIndicator={false}
+        <SafeAreaView
+          style={[
+            s.safeArea,
+            {
+              paddingTop: insets.top, // respeta notch
+            },
+          ]}
         >
-          {activeTab === 'personal' && (
-            <View style={s.cardWrapper}>
-              {/* Datos personales */}
-              <View style={[s.card, isDark && s.cardDark]}>
-                <Text
-                  style={[
-                    s.cardTitle,
-                    isDark && { color: '#e5f9f0' },
-                  ]}
-                >
-                  Información personal
+          {/* Header */}
+          <View style={[s.header, { marginTop: -4 }]}>
+            <View style={s.headerLeft}>
+              <TouchableOpacity
+                style={s.backBtn}
+                onPress={() => router.back()}
+                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              >
+                <Ionicons
+                  name="arrow-back"
+                  size={20}
+                  color={isDark ? '#bbf7d0' : '#065f46'}
+                />
+                <Text style={[s.backText, isDark && { color: '#bbf7d0' }]}>
+                  Volver
                 </Text>
-                <Text
-                  style={[
-                    s.cardSubtitle,
-                    isDark && { color: '#9ca3af' },
-                  ]}
-                >
-                  Actualiza tus datos básicos. Estos ayudan a personalizar tus rutas y estadísticas.
-                </Text>
+              </TouchableOpacity>
+              <Text style={[s.screenTitle, isDark && { color: '#e5f9f0' }]}>
+                Mi perfil
+              </Text>
+            </View>
 
-                <View style={s.fieldRow}>
-                  <View style={s.fieldCol}>
-                    <Text style={s.fieldLabel}>Nombre completo</Text>
-                    <TextInput
-                      value={fullName}
-                      onChangeText={setFullName}
-                      placeholder="Tu nombre y apellidos"
-                      placeholderTextColor="#9ca3af"
-                      style={[s.input, isDark && s.inputDark]}
-                    />
-                  </View>
-                  <View style={s.fieldCol}>
-                    <Text style={s.fieldLabel}>Documento (opcional)</Text>
-                    <TextInput
-                      value={documentId}
-                      onChangeText={setDocumentId}
-                      placeholder="CC / TI / Pasaporte"
-                      placeholderTextColor="#9ca3af"
-                      style={[s.input, isDark && s.inputDark]}
-                    />
-                  </View>
-                </View>
+            <View style={s.headerRight}>
+              <TouchableOpacity
+                style={s.themeBtn}
+                onPress={toggleTheme}
+              >
+                <Ionicons
+                  name={isDark ? 'sunny-outline' : 'moon-outline'}
+                  size={18}
+                  color={isDark ? '#facc15' : '#0f172a'}
+                />
+              </TouchableOpacity>
+            </View>
+          </View>
 
-                <View style={s.fieldRow}>
-                  <View style={s.fieldCol}>
-                    <Text style={s.fieldLabel}>Teléfono</Text>
-                    <TextInput
-                      value={phone}
-                      onChangeText={setPhone}
-                      placeholder="Ej: 310 000 0000"
-                      placeholderTextColor="#9ca3af"
-                      keyboardType="phone-pad"
-                      style={[s.input, isDark && s.inputDark]}
-                    />
-                  </View>
-                  <View style={s.fieldCol}>
-                    <Text style={s.fieldLabel}>Ciudad</Text>
-                    <TextInput
-                      value={city}
-                      onChangeText={setCity}
-                      placeholder="Ciudad, país"
-                      placeholderTextColor="#9ca3af"
-                      style={[s.input, isDark && s.inputDark]}
-                    />
-                  </View>
-                </View>
-
-                <View style={s.fieldRow}>
-                  <View style={s.fieldCol}>
-                    <Text style={s.fieldLabel}>Fecha de nacimiento</Text>
-                    <TextInput
-                      value={birthdate}
-                      onChangeText={setBirthdate}
-                      placeholder="dd/mm/aa"
-                      placeholderTextColor="#9ca3af"
-                      style={[s.input, isDark && s.inputDark]}
-                    />
-                  </View>
-                  <View style={s.fieldCol}>
-                    <Text style={s.fieldLabel}>Género (opcional)</Text>
-                    <View style={s.chipRow}>
-                      {[
-                        { id: 'm', label: 'Masculino' },
-                        { id: 'f', label: 'Femenino' },
-                        { id: 'o', label: 'Otro' },
-                      ].map(opt => {
-                        const active = gender === opt.id;
-                        return (
-                          <TouchableOpacity
-                            key={opt.id}
-                            style={[
-                              s.smallChip,
-                              active && s.smallChipActive,
-                            ]}
-                            onPress={() => setGender(opt.id as any)}
-                          >
-                            <Text
-                              style={[
-                                s.smallChipText,
-                                active && s.smallChipTextActive,
-                              ]}
-                            >
-                              {opt.label}
-                            </Text>
-                          </TouchableOpacity>
-                        );
-                      })}
-                    </View>
-                  </View>
-                </View>
-
-                <View style={{ marginTop: spacing.sm }}>
-                  <Text style={s.fieldLabel}>
-                    Medio principal de transporte
-                  </Text>
-                  <View style={s.chipRow}>
-                    {[
-                      { id: 'bus', label: 'Bus' },
-                      { id: 'bike', label: 'Bicicleta' },
-                      { id: 'walk', label: 'Caminar' },
-                      { id: 'taxi', label: 'Taxi' },
-                    ].map(opt => {
-                      const active = mainTransport === opt.id;
-                      return (
-                        <TouchableOpacity
-                          key={opt.id}
-                          style={[
-                            s.smallChip,
-                            active && s.smallChipActive,
-                          ]}
-                          onPress={() =>
-                            setMainTransport(opt.id as any)
-                          }
-                        >
-                          <Text
-                            style={[
-                              s.smallChipText,
-                              active && s.smallChipTextActive,
-                            ]}
-                          >
-                            {opt.label}
-                          </Text>
-                        </TouchableOpacity>
-                      );
-                    })}
-                  </View>
-                </View>
-
-                <View style={{ marginTop: spacing.sm }}>
-                  <Text style={s.fieldLabel}>Biografía</Text>
-                  <TextInput
-                    value={bio}
-                    onChangeText={setBio}
-                    placeholder="Cuéntanos cómo te mueves por la ciudad y qué te motiva a usar rutas ecológicas."
-                    placeholderTextColor="#9ca3af"
-                    multiline
-                    style={[s.textArea, isDark && s.inputDark]}
+          {/* Badge usuario + foto */}
+          <View style={s.userSection}>
+            <TouchableOpacity
+              style={s.avatarWrapper}
+              onPress={handlePickAvatar}
+            >
+              {avatarUri ? (
+                <Image source={{ uri: avatarUri }} style={s.avatar} />
+              ) : (
+                <View style={s.avatarPlaceholder}>
+                  <Ionicons
+                    name="person-outline"
+                    size={38}
+                    color={isDark ? '#e5e7eb' : '#065f46'}
                   />
                 </View>
-
-                <TouchableOpacity
-                  style={s.primaryBtn}
-                  onPress={handleSavePersonal}
-                >
-                  <Text style={s.primaryBtnText}>Guardar cambios</Text>
-                </TouchableOpacity>
+              )}
+              <View style={s.avatarBadge}>
+                <Ionicons
+                  name="camera-outline"
+                  size={14}
+                  color="#ecfdf5"
+                />
               </View>
+            </TouchableOpacity>
 
-              {/* Configuración de cuenta */}
-              <View style={[s.card, isDark && s.cardDark]}>
-                <Text
-                  style={[
-                    s.cardTitle,
-                    isDark && { color: '#e5f9f0' },
-                  ]}
-                >
-                  Configuración de cuenta
-                </Text>
-                <Text
-                  style={[
-                    s.cardSubtitle,
-                    isDark && { color: '#9ca3af' },
-                  ]}
-                >
-                  Idioma, tema y exportación de información según los requerimientos del SRS.
-                </Text>
+            <View style={s.userInfo}>
+              <Text style={[s.userName, isDark && { color: '#e5e7eb' }]}>
+                {fullName || 'Usuario EcoRuteando'}
+              </Text>
+              <Text style={[s.userEmail, isDark && { color: '#9ca3af' }]}>
+                {auth.email ?? 'usuario@ecoruteando.com'}
+              </Text>
+            </View>
+          </View>
 
-                <View style={s.fieldRowSingle}>
-                  <View style={{ flex: 1 }}>
-                    <Text style={s.fieldLabel}>Idioma de la interfaz</Text>
+          {/* Tabs */}
+          <View style={s.tabsRow}>
+            <TouchableOpacity
+              style={[s.tab, activeTab === 'personal' && s.tabActive]}
+              onPress={() => setActiveTab('personal')}
+            >
+              <Ionicons
+                name="person-outline"
+                size={16}
+                color={activeTab === 'personal' ? '#ecfdf5' : '#065f46'}
+              />
+              <Text
+                style={[
+                  s.tabText,
+                  activeTab === 'personal' && s.tabTextActive,
+                ]}
+              >
+                Perfil y ajustes
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[s.tab, activeTab === 'security' && s.tabActive]}
+              onPress={() => setActiveTab('security')}
+            >
+              <Ionicons
+                name="shield-checkmark-outline"
+                size={16}
+                color={activeTab === 'security' ? '#ecfdf5' : '#065f46'}
+              />
+              <Text
+                style={[
+                  s.tabText,
+                  activeTab === 'security' && s.tabTextActive,
+                ]}
+              >
+                Seguridad
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[s.tab, activeTab === 'support' && s.tabActive]}
+              onPress={() => setActiveTab('support')}
+            >
+              <Ionicons
+                name="chatbubbles-outline"
+                size={16}
+                color={activeTab === 'support' ? '#ecfdf5' : '#065f46'}
+              />
+              <Text
+                style={[
+                  s.tabText,
+                  activeTab === 'support' && s.tabTextActive,
+                ]}
+              >
+                Soporte
+              </Text>
+            </TouchableOpacity>
+          </View>
+
+          {/* Contenido */}
+          <ScrollView
+            style={{ flex: 1 }}
+            contentContainerStyle={s.scroll}
+            showsVerticalScrollIndicator={false}
+          >
+            {activeTab === 'personal' && (
+              <View style={s.cardWrapper}>
+                {/* Datos personales */}
+                <View style={[s.card, isDark && s.cardDark]}>
+                  <Text
+                    style={[
+                      s.cardTitle,
+                      isDark && { color: '#e5f9f0' },
+                    ]}
+                  >
+                    Información personal
+                  </Text>
+                  <Text
+                    style={[
+                      s.cardSubtitle,
+                      isDark && { color: '#9ca3af' },
+                    ]}
+                  >
+                    Actualiza tus datos básicos. Estos ayudan a personalizar tus rutas y estadísticas.
+                  </Text>
+
+                  <View style={s.fieldRow}>
+                    <View style={s.fieldCol}>
+                      <Text style={s.fieldLabel}>Nombre completo</Text>
+                      <TextInput
+                        value={fullName}
+                        onChangeText={setFullName}
+                        placeholder="Tu nombre y apellidos"
+                        placeholderTextColor="#9ca3af"
+                        style={[s.input, isDark && s.inputDark]}
+                      />
+                    </View>
+                    <View style={s.fieldCol}>
+                      <Text style={s.fieldLabel}>Documento (opcional)</Text>
+                      <TextInput
+                        value={documentId}
+                        onChangeText={setDocumentId}
+                        placeholder="CC / TI / Pasaporte"
+                        placeholderTextColor="#9ca3af"
+                        style={[s.input, isDark && s.inputDark]}
+                      />
+                    </View>
+                  </View>
+
+                  <View style={s.fieldRow}>
+                    <View style={s.fieldCol}>
+                      <Text style={s.fieldLabel}>Teléfono</Text>
+                      <TextInput
+                        value={phone}
+                        onChangeText={setPhone}
+                        placeholder="Ej: 310 000 0000"
+                        placeholderTextColor="#9ca3af"
+                        keyboardType="phone-pad"
+                        style={[s.input, isDark && s.inputDark]}
+                      />
+                    </View>
+                    <View style={s.fieldCol}>
+                      <Text style={s.fieldLabel}>Ciudad</Text>
+                      <TextInput
+                        value={city}
+                        onChangeText={setCity}
+                        placeholder="Ciudad, país"
+                        placeholderTextColor="#9ca3af"
+                        style={[s.input, isDark && s.inputDark]}
+                      />
+                    </View>
+                  </View>
+
+                  <View style={s.fieldRow}>
+                    <View style={s.fieldCol}>
+                      <Text style={s.fieldLabel}>Fecha de nacimiento</Text>
+                      <TextInput
+                        value={birthdate}
+                        onChangeText={setBirthdate}
+                        placeholder="dd/mm/aa"
+                        placeholderTextColor="#9ca3af"
+                        style={[s.input, isDark && s.inputDark]}
+                      />
+                    </View>
+                    <View style={s.fieldCol}>
+                      <Text style={s.fieldLabel}>Género (opcional)</Text>
+                      <View style={s.chipRow}>
+                        {[
+                          { id: 'm', label: 'Masculino' },
+                          { id: 'f', label: 'Femenino' },
+                          { id: 'o', label: 'Otro' },
+                        ].map(opt => {
+                          const active = gender === opt.id;
+                          return (
+                            <TouchableOpacity
+                              key={opt.id}
+                              style={[
+                                s.smallChip,
+                                active && s.smallChipActive,
+                              ]}
+                              onPress={() => setGender(opt.id as any)}
+                            >
+                              <Text
+                                style={[
+                                  s.smallChipText,
+                                  active && s.smallChipTextActive,
+                                ]}
+                              >
+                                {opt.label}
+                              </Text>
+                            </TouchableOpacity>
+                          );
+                        })}
+                      </View>
+                    </View>
+                  </View>
+
+                  <View style={{ marginTop: spacing.sm }}>
+                    <Text style={s.fieldLabel}>
+                      Medio principal de transporte
+                    </Text>
                     <View style={s.chipRow}>
                       {[
-                        { id: 'es', label: 'Español' },
-                        { id: 'en', label: 'Inglés' },
-                        { id: 'pt', label: 'Portugués' },
+                        { id: 'bus', label: 'Bus' },
+                        { id: 'bike', label: 'Bicicleta' },
+                        { id: 'walk', label: 'Caminar' },
+                        { id: 'taxi', label: 'Taxi' },
                       ].map(opt => {
-                        const active = language === opt.id;
+                        const active = mainTransport === opt.id;
                         return (
                           <TouchableOpacity
                             key={opt.id}
@@ -442,7 +371,7 @@ export default function ProfileScreen() {
                               active && s.smallChipActive,
                             ]}
                             onPress={() =>
-                              setLanguage(opt.id as any)
+                              setMainTransport(opt.id as any)
                             }
                           >
                             <Text
@@ -458,206 +387,280 @@ export default function ProfileScreen() {
                       })}
                     </View>
                   </View>
+
+                  <View style={{ marginTop: spacing.sm }}>
+                    <Text style={s.fieldLabel}>Biografía</Text>
+                    <TextInput
+                      value={bio}
+                      onChangeText={setBio}
+                      placeholder="Cuéntanos cómo te mueves por la ciudad y qué te motiva a usar rutas ecológicas."
+                      placeholderTextColor="#9ca3af"
+                      multiline
+                      style={[s.textArea, isDark && s.inputDark]}
+                    />
+                  </View>
+
+                  <TouchableOpacity
+                    style={s.primaryBtn}
+                    onPress={handleSavePersonal}
+                  >
+                    <Text style={s.primaryBtnText}>Guardar cambios</Text>
+                  </TouchableOpacity>
                 </View>
 
-                <View style={s.exportRow}>
-                  <Text style={s.fieldLabel}>Exportar mis datos</Text>
-                  <View style={s.exportBtnRow}>
+                {/* Configuración de cuenta */}
+                <View style={[s.card, isDark && s.cardDark]}>
+                  <Text
+                    style={[
+                      s.cardTitle,
+                      isDark && { color: '#e5f9f0' },
+                    ]}
+                  >
+                    Configuración de cuenta
+                  </Text>
+                  <Text
+                    style={[
+                      s.cardSubtitle,
+                      isDark && { color: '#9ca3af' },
+                    ]}
+                  >
+                    Idioma, tema y exportación de información según los requerimientos del SRS.
+                  </Text>
+
+                  <View style={s.fieldRowSingle}>
+                    <View style={{ flex: 1 }}>
+                      <Text style={s.fieldLabel}>Idioma de la interfaz</Text>
+                      <View style={s.chipRow}>
+                        {[
+                          { id: 'es', label: 'Español' },
+                          { id: 'en', label: 'Inglés' },
+                          { id: 'pt', label: 'Portugués' },
+                        ].map(opt => {
+                          const active = language === opt.id;
+                          return (
+                            <TouchableOpacity
+                              key={opt.id}
+                              style={[
+                                s.smallChip,
+                                active && s.smallChipActive,
+                              ]}
+                              onPress={() =>
+                                setLanguage(opt.id as any)
+                              }
+                            >
+                              <Text
+                                style={[
+                                  s.smallChipText,
+                                  active && s.smallChipTextActive,
+                                ]}
+                              >
+                                {opt.label}
+                              </Text>
+                            </TouchableOpacity>
+                          );
+                        })}
+                      </View>
+                    </View>
+                  </View>
+
+                  <View style={s.exportRow}>
+                    <Text style={s.fieldLabel}>Exportar mis datos</Text>
+                    <View style={s.exportBtnRow}>
+                      <TouchableOpacity
+                        style={s.roundIconBtn}
+                        onPress={() => handleExportData('pdf')}
+                      >
+                        <Ionicons
+                          name="document-text-outline"
+                          size={18}
+                          color="#022c22"
+                        />
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        style={s.roundIconBtn}
+                        onPress={() => handleExportData('excel')}
+                      >
+                        <Ionicons
+                          name="grid-outline"
+                          size={18}
+                          color="#022c22"
+                        />
+                      </TouchableOpacity>
+                    </View>
+                  </View>
+
+                  <View style={s.dangerBox}>
+                    <Text style={s.dangerTitle}>Zona de riesgo</Text>
+                    <Text style={s.dangerText}>
+                      Si eliminas tu cuenta, se borrarán tus datos personales y no
+                      podrás recuperar tu historial de rutas.
+                    </Text>
                     <TouchableOpacity
-                      style={s.roundIconBtn}
-                      onPress={() => handleExportData('pdf')}
+                      style={s.dangerBtn}
+                      onPress={handleDeleteAccount}
                     >
                       <Ionicons
-                        name="document-text-outline"
-                        size={18}
-                        color="#022c22"
+                        name="trash-outline"
+                        size={16}
+                        color="#fee2e2"
                       />
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={s.roundIconBtn}
-                      onPress={() => handleExportData('excel')}
-                    >
-                      <Ionicons
-                        name="grid-outline"
-                        size={18}
-                        color="#022c22"
-                      />
+                      <Text style={s.dangerBtnText}>Eliminar cuenta</Text>
                     </TouchableOpacity>
                   </View>
                 </View>
+              </View>
+            )}
 
-                <View style={s.dangerBox}>
-                  <Text style={s.dangerTitle}>Zona de riesgo</Text>
-                  <Text style={s.dangerText}>
-                    Si eliminas tu cuenta, se borrarán tus datos personales y no
-                    podrás recuperar tu historial de rutas.
-                  </Text>
-                  <TouchableOpacity
-                    style={s.dangerBtn}
-                    onPress={handleDeleteAccount}
-                  >
-                    <Ionicons
-                      name="trash-outline"
-                      size={16}
-                      color="#fee2e2"
-                    />
-                    <Text style={s.dangerBtnText}>Eliminar cuenta</Text>
-                  </TouchableOpacity>
+            {activeTab === 'security' && (
+              <View style={[s.card, isDark && s.cardDark]}>
+                <Text
+                  style={[
+                    s.cardTitle,
+                    isDark && { color: '#e5f9f0' },
+                  ]}
+                >
+                  Seguridad de la cuenta
+                </Text>
+                <Text
+                  style={[
+                    s.cardSubtitle,
+                    isDark && { color: '#9ca3af' },
+                  ]}
+                >
+                  Actualiza tu contraseña y protege tu acceso según los requisitos de autenticación segura.
+                </Text>
+
+                <View style={{ marginBottom: spacing.sm }}>
+                  <Text style={s.fieldLabel}>Correo electrónico</Text>
+                  <View style={s.disabledInput}>
+                    <Text style={s.disabledText}>
+                      {auth.email ?? 'usuario@ecoruteando.com'}
+                    </Text>
+                  </View>
                 </View>
-              </View>
-            </View>
-          )}
 
-          {activeTab === 'security' && (
-            <View style={[s.card, isDark && s.cardDark]}>
-              <Text
-                style={[
-                  s.cardTitle,
-                  isDark && { color: '#e5f9f0' },
-                ]}
-              >
-                Seguridad de la cuenta
-              </Text>
-              <Text
-                style={[
-                  s.cardSubtitle,
-                  isDark && { color: '#9ca3af' },
-                ]}
-              >
-                Actualiza tu contraseña y protege tu acceso según los requisitos de autenticación segura.
-              </Text>
-
-              <View style={{ marginBottom: spacing.sm }}>
-                <Text style={s.fieldLabel}>Correo electrónico</Text>
-                <View style={s.disabledInput}>
-                  <Text style={s.disabledText}>
-                    {auth.email ?? 'usuario@ecoruteando.com'}
-                  </Text>
+                <View style={{ marginBottom: spacing.sm }}>
+                  <Text style={s.fieldLabel}>Nueva contraseña</Text>
+                  <TextInput
+                    value={newPass}
+                    onChangeText={setNewPass}
+                    placeholder="********"
+                    placeholderTextColor="#9ca3af"
+                    secureTextEntry
+                    style={[s.input, isDark && s.inputDark]}
+                  />
                 </View>
+
+                <View style={{ marginBottom: spacing.sm }}>
+                  <Text style={s.fieldLabel}>Confirmar contraseña</Text>
+                  <TextInput
+                    value={confirmPass}
+                    onChangeText={setConfirmPass}
+                    placeholder="********"
+                    placeholderTextColor="#9ca3af"
+                    secureTextEntry
+                    style={[s.input, isDark && s.inputDark]}
+                  />
+                </View>
+
+                <Text style={s.securityHint}>
+                  La contraseña debe tener mínimo 8 caracteres, una mayúscula, un número y un carácter especial.
+                </Text>
+
+                <TouchableOpacity
+                  style={[s.primaryBtn, { marginTop: spacing.sm }]}
+                  onPress={handleChangePassword}
+                >
+                  <Text style={s.primaryBtnText}>Actualizar contraseña</Text>
+                </TouchableOpacity>
               </View>
+            )}
 
-              <View style={{ marginBottom: spacing.sm }}>
-                <Text style={s.fieldLabel}>Nueva contraseña</Text>
-                <TextInput
-                  value={newPass}
-                  onChangeText={setNewPass}
-                  placeholder="********"
-                  placeholderTextColor="#9ca3af"
-                  secureTextEntry
-                  style={[s.input, isDark && s.inputDark]}
-                />
-              </View>
+            {activeTab === 'support' && (
+              <View style={[s.card, isDark && s.cardDark]}>
+                <Text
+                  style={[
+                    s.cardTitle,
+                    isDark && { color: '#e5f9f0' },
+                  ]}
+                >
+                  Soporte técnico
+                </Text>
+                <Text
+                  style={[
+                    s.cardSubtitle,
+                    isDark && { color: '#9ca3af' },
+                  ]}
+                >
+                  ¿Tienes un problema o sugerencia? Envía un mensaje y el administrador revisará tu caso.
+                </Text>
 
-              <View style={{ marginBottom: spacing.sm }}>
-                <Text style={s.fieldLabel}>Confirmar contraseña</Text>
-                <TextInput
-                  value={confirmPass}
-                  onChangeText={setConfirmPass}
-                  placeholder="********"
-                  placeholderTextColor="#9ca3af"
-                  secureTextEntry
-                  style={[s.input, isDark && s.inputDark]}
-                />
-              </View>
-
-              <Text style={s.securityHint}>
-                La contraseña debe tener mínimo 8 caracteres, una mayúscula, un número y un carácter especial.
-              </Text>
-
-              <TouchableOpacity
-                style={[s.primaryBtn, { marginTop: spacing.sm }]}
-                onPress={handleChangePassword}
-              >
-                <Text style={s.primaryBtnText}>Actualizar contraseña</Text>
-              </TouchableOpacity>
-            </View>
-          )}
-
-          {activeTab === 'support' && (
-            <View style={[s.card, isDark && s.cardDark]}>
-              <Text
-                style={[
-                  s.cardTitle,
-                  isDark && { color: '#e5f9f0' },
-                ]}
-              >
-                Soporte técnico
-              </Text>
-              <Text
-                style={[
-                  s.cardSubtitle,
-                  isDark && { color: '#9ca3af' },
-                ]}
-              >
-                ¿Tienes un problema o sugerencia? Envía un mensaje y el administrador revisará tu caso.
-              </Text>
-
-              <Text style={s.fieldLabel}>Prioridad</Text>
-              <View style={s.priorityRow}>
-                {[
-                  { id: 'low', label: 'Baja' },
-                  { id: 'medium', label: 'Media' },
-                  { id: 'high', label: 'Alta' },
-                ].map(option => {
-                  const active = supportPriority === option.id;
-                  return (
-                    <TouchableOpacity
-                      key={option.id}
-                      style={[
-                        s.priorityChip,
-                        active && s.priorityChipActive,
-                      ]}
-                      onPress={() =>
-                        setSupportPriority(option.id as any)
-                      }
-                    >
-                      <Text
+                <Text style={s.fieldLabel}>Prioridad</Text>
+                <View style={s.priorityRow}>
+                  {[
+                    { id: 'low', label: 'Baja' },
+                    { id: 'medium', label: 'Media' },
+                    { id: 'high', label: 'Alta' },
+                  ].map(option => {
+                    const active = supportPriority === option.id;
+                    return (
+                      <TouchableOpacity
+                        key={option.id}
                         style={[
-                          s.priorityChipText,
-                          active && s.priorityChipTextActive,
+                          s.priorityChip,
+                          active && s.priorityChipActive,
                         ]}
+                        onPress={() =>
+                          setSupportPriority(option.id as any)
+                        }
                       >
-                        {option.label}
-                      </Text>
-                    </TouchableOpacity>
-                  );
-                })}
+                        <Text
+                          style={[
+                            s.priorityChipText,
+                            active && s.priorityChipTextActive,
+                          ]}
+                        >
+                          {option.label}
+                        </Text>
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
+
+                <View style={{ marginTop: spacing.sm }}>
+                  <Text style={s.fieldLabel}>Mensaje</Text>
+                  <TextInput
+                    value={supportMessage}
+                    onChangeText={setSupportMessage}
+                    placeholder="Describe el problema, la ruta afectada o la mejora que te gustaría ver."
+                    placeholderTextColor="#9ca3af"
+                    multiline
+                    style={[s.textArea, isDark && s.inputDark]}
+                  />
+                </View>
+
+                <TouchableOpacity
+                  style={[s.primaryBtn, { marginTop: spacing.sm }]}
+                  onPress={handleSendSupport}
+                >
+                  <Ionicons
+                    name="send-outline"
+                    size={18}
+                    color="#ecfdf5"
+                  />
+                  <Text style={s.primaryBtnText}>Enviar mensaje</Text>
+                </TouchableOpacity>
+
+                <Text style={s.supportHint}>
+                  Más adelante podrás chatear en tiempo real con el equipo de soporte desde esta sección.
+                </Text>
               </View>
-
-              <View style={{ marginTop: spacing.sm }}>
-                <Text style={s.fieldLabel}>Mensaje</Text>
-                <TextInput
-                  value={supportMessage}
-                  onChangeText={setSupportMessage}
-                  placeholder="Describe el problema, la ruta afectada o la mejora que te gustaría ver."
-                  placeholderTextColor="#9ca3af"
-                  multiline
-                  style={[s.textArea, isDark && s.inputDark]}
-                />
-              </View>
-
-              <TouchableOpacity
-                style={[s.primaryBtn, { marginTop: spacing.sm }]}
-                onPress={handleSendSupport}
-              >
-                <Ionicons
-                  name="send-outline"
-                  size={18}
-                  color="#ecfdf5"
-                />
-                <Text style={s.primaryBtnText}>Enviar mensaje</Text>
-              </TouchableOpacity>
-
-              <Text style={s.supportHint}>
-                Más adelante podrás chatear en tiempo real con el equipo de soporte desde esta sección.
-              </Text>
-            </View>
-          )}
-        </ScrollView>
-      </SafeAreaView>
-    </LinearGradient>
-  );
-}
+            )}
+          </ScrollView>
+        </SafeAreaView>
+      </LinearGradient>
+    );
+  }
 
 const s = StyleSheet.create({
   bg: {

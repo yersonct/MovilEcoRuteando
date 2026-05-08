@@ -93,24 +93,24 @@ export default function RegisterScreen() {
 
   const validate = () => {
     const e: typeof errors = {};
-    if (!name) e.name = 'Campo obligatorio';
-    if (!email) e.email = 'Campo obligatorio';
-    if (!pass) e.pass = 'Campo obligatorio';
-    if (!pass2) e.pass2 = 'Campo obligatorio';
+   if (!name) e.name = t('auth.requiredField');
+    if (!email) e.email = t('auth.requiredField');
+    if (!pass) e.pass = t('auth.requiredField');
+    if (!pass2) e.pass2 = t('auth.requiredField');
 
     if (pass && pass.length < 8) {
-      e.pass = 'Mínimo 8 caracteres';
+      e.pass = t('auth.passwordMin');
     } else if (pass && !strongPasswordRegex.test(pass)) {
       e.pass =
-        'Debe tener mayúscula, número y carácter especial';
+        t('auth.passwordStrong');
     }
 
     if (pass && pass2 && pass !== pass2) {
-      e.pass2 = 'Las contraseñas no coinciden';
+      e.pass2 = t('auth.passwordMismatch');
     }
 
     if (!acceptTerms) {
-      e.terms = 'Debes aceptar los términos para continuar';
+      e.terms = t('auth.termsError');
     }
 
     setErrors(e);
@@ -219,7 +219,7 @@ export default function RegisterScreen() {
                 size={20}
                 color={colors.ecoMain}
               />
-              <Text style={s.backText}>Volver</Text>
+              <Text style={s.backText}>{t('auth.back')}</Text>
             </TouchableOpacity>
 
             <Text
@@ -244,7 +244,7 @@ export default function RegisterScreen() {
                 label={t('auth.nameLabel')}
                 value={name}
                 onChangeText={setName}
-                placeholder="Tu nombre"
+                placeholder={t('auth.nameLabel')}
                 error={errors.name}
               />
 
@@ -252,7 +252,7 @@ export default function RegisterScreen() {
                 label={t('auth.emailLabel')}
                 value={email}
                 onChangeText={setEmail}
-                placeholder="tucorreo@email.com"
+                placeholder={t('auth.emailPlaceholder')}
                 keyboardType="email-address"
                 autoCapitalize="none"
                 error={errors.email}
@@ -310,10 +310,10 @@ export default function RegisterScreen() {
                     isDark && { color: '#e5e7eb' },
                   ]}
                 >
-                  {strength === 'empty' && 'Contraseña sin evaluar'}
-                  {strength === 'weak' && 'Contraseña débil'}
-                  {strength === 'medium' && 'Contraseña media'}
-                  {strength === 'strong' && 'Contraseña fuerte'}
+                {strength === 'empty' && t('auth.passwordEmpty')}
+                {strength === 'weak' && t('auth.passwordWeak')}
+                {strength === 'medium' && t('auth.passwordMedium')}
+                {strength === 'strong' && t('auth.passwordStrongLabel')}
                 </Text>
               </View>
 
@@ -356,19 +356,19 @@ export default function RegisterScreen() {
                     isDark && { color: '#e5e7eb' },
                   ]}
                 >
-                  He leído y acepto los{' '}
+                  {t('auth.acceptTermsPrefix')}{' '}
                   <Text
                     style={s.termsLink}
                     onPress={openTermsModal}
                   >
-                    Términos y Condiciones
+                   {t('auth.termsAndConditions')}
                   </Text>{' '}
-                  y la{' '}
+                  {t('auth.andPrivacy')}{' '}
                   <Text
                     style={s.termsLink}
                     // aquí podrías abrir otro modal/pantalla
                   >
-                    Política de Privacidad
+                    {t('auth.privacyPolicy')}
                   </Text>
                   .
                 </Text>
@@ -392,15 +392,13 @@ export default function RegisterScreen() {
                   isDark && { color: '#9ca3af' },
                 ]}
               >
-                {t('auth.alreadyAccount') ??
-                  '¿Ya tienes cuenta? '}
+                {t('auth.alreadyAccount')}
               </Text>
               <TouchableOpacity
                 onPress={() => router.push('/(auth)/login')}
               >
                 <Text style={s.loginLink}>
-                  {t('auth.loginHere') ??
-                    'Inicia sesión aquí.'}
+                  {t('auth.loginHere')}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -432,10 +430,10 @@ export default function RegisterScreen() {
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={s.modalTitle}>
-                  Términos y Condiciones
+                 {t('auth.termsAndConditions')}
                 </Text>
                 <Text style={s.modalSubtitle}>
-                  EcoRuteando · Última actualización: enero 2025
+                  {t('auth.termsUpdated')}
                 </Text>
               </View>
             </View>
@@ -445,94 +443,7 @@ export default function RegisterScreen() {
               showsVerticalScrollIndicator={true}
             >
               <Text style={s.modalText}>
-                1. Aceptación de los Términos{'\n'}
-                Al registrarse y utilizar los servicios de
-                EcoRuteando, usted acepta quedar vinculado por
-                estos Términos y Condiciones. Si no está de
-                acuerdo con alguno de los términos aquí
-                establecidos, le recomendamos no hacer uso de la
-                plataforma.{'\n\n'}
-                2. Descripción del Servicio{'\n'}
-                EcoRuteando es una plataforma de movilidad
-                sostenible desarrollada en el marco del programa
-                de Desarrollo de Software del SENA, sede Neiva,
-                Colombia. Su propósito es facilitar la
-                planificación de rutas ecológicas que combinan
-                transporte público y bicicleta, promoviendo la
-                reducción de la huella de carbono en entornos
-                urbanos.{'\n\n'}
-                3. Registro de Usuario{'\n'}
-                Para acceder a las funcionalidades completas de
-                la plataforma, el usuario deberá crear una cuenta
-                con información veraz, completa y actualizada.
-                EcoRuteando se reserva el derecho de suspender o
-                eliminar cuentas que contengan datos falsos o que
-                infrinjan estos términos. El usuario es
-                responsable de mantener la confidencialidad de
-                sus credenciales de acceso.{'\n\n'}
-                4. Uso Aceptable{'\n'}
-                El usuario se compromete a utilizar la plataforma
-                únicamente para fines lícitos y de acuerdo con su
-                propósito. Queda expresamente prohibido compartir
-                contenido ofensivo, usar la plataforma para
-                actividades ilegales, intentar vulnerar la
-                seguridad del sistema, suplantar la identidad de
-                otros usuarios o de EcoRuteando, y realizar
-                acciones que puedan afectar el rendimiento de la
-                plataforma.{'\n\n'}
-                5. Privacidad y Protección de Datos{'\n'}
-                EcoRuteando recopila y trata los datos personales
-                de sus usuarios conforme a la Ley 1581 de 2012
-                (Ley de Protección de Datos Personales de
-                Colombia) y sus decretos reglamentarios. Los
-                datos recopilados se utilizan exclusivamente para
-                la prestación del servicio, la mejora de la
-                plataforma y el envío de comunicaciones
-                relacionadas, siempre con el consentimiento previo
-                del usuario.{'\n\n'}
-                6. Información de Rutas y Disponibilidad{'\n'}
-                La información sobre rutas, tiempos de trayecto y
-                disponibilidad de transporte público es
-                referencial y puede variar en función de las
-                condiciones del servicio local. EcoRuteando no se
-                hace responsable por retrasos, cambios de ruta o
-                información desactualizada proveniente de
-                operadores de transporte externos.{'\n\n'}
-                7. Propiedad Intelectual{'\n'}
-                Todos los derechos de propiedad intelectual sobre
-                la plataforma, incluyendo su diseño, código
-                fuente, logotipos y contenidos, pertenecen al
-                equipo de desarrollo de EcoRuteando. Queda
-                prohibida su reproducción, modificación o
-                distribución sin autorización expresa y por
-                escrito.{'\n\n'}
-                8. Modificaciones al Servicio{'\n'}
-                EcoRuteando se reserva el derecho de modificar,
-                suspender o discontinuar el servicio en cualquier
-                momento, con o sin previo aviso. Asimismo, estos
-                Términos y Condiciones pueden ser actualizados
-                periódicamente; los cambios entrarán en vigor en
-                el momento de su publicación en la plataforma.
-                {'\n\n'}
-                9. Limitación de Responsabilidad{'\n'}
-                EcoRuteando no será responsable por daños
-                directos, indirectos, incidentales o
-                consecuentes derivados del uso o la imposibilidad
-                de uso de la plataforma, incluyendo pérdidas de
-                datos, interrupciones del servicio o
-                inexactitudes en la información de rutas.{'\n\n'}
-                10. Ley Aplicable y Jurisdicción{'\n'}
-                Estos Términos y Condiciones se rigen por las
-                leyes de la República de Colombia. Cualquier
-                disputa derivada de su interpretación o
-                aplicación será resuelta ante los tribunales
-                competentes de la ciudad de Neiva, Huila,
-                Colombia.{'\n\n'}
-                11. Contacto{'\n'}
-                Para consultas relacionadas con estos términos,
-                el usuario puede comunicarse a través de los
-                canales oficiales de EcoRuteando disponibles en
-                la plataforma.
+                {t('auth.termsContent')}
               </Text>
             </ScrollView>
 
@@ -542,7 +453,7 @@ export default function RegisterScreen() {
                 onPress={() => setShowTerms(false)}
               >
                 <Text style={s.modalButtonSecondaryText}>
-                  Cerrar
+                  {t('auth.close')}
                 </Text>
               </TouchableOpacity>
 
@@ -551,7 +462,7 @@ export default function RegisterScreen() {
                 onPress={handleAcceptTermsInModal}
               >
                 <Text style={s.modalButtonPrimaryText}>
-                  Acepto los términos
+                  {t('auth.acceptTermsButton')}
                 </Text>
               </TouchableOpacity>
             </View>

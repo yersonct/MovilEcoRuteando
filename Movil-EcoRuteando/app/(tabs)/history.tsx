@@ -1,11 +1,10 @@
-// app/(tabs)/history.tsx
 import React from 'react';
 import {
   View,
   Text,
-  StyleSheet,
   ScrollView,
   TouchableOpacity,
+  StyleSheet,
   Platform,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -15,48 +14,32 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { spacing, colors } from '../../src/shared/theme';
 import { useAuth } from '../../src/shared/store/AuthContext';
-
-const MOCK_TRIPS = [
-  {
-    id: '1',
-    from: 'Barrio Las Palmas',
-    to: 'Centro de Neiva',
-    mode: 'Bus + Bicicleta',
-    co2: '0.35 t CO₂ evitado',
-    date: 'Hoy, 8:15 a.m.',
-  },
-  {
-    id: '2',
-    from: 'Universidad',
-    to: 'Parque Santander',
-    mode: 'Solo Bicicleta',
-    co2: '0.12 t CO₂ evitado',
-    date: 'Ayer, 4:30 p.m.',
-  },
-  {
-    id: '3',
-    from: 'Casa',
-    to: 'Terminal de transporte',
-    mode: 'Bus',
-    co2: '0.08 t CO₂ evitado',
-    date: '02 mayo, 7:10 a.m.',
-  },
-];
+import { useLanguage } from '../../src/shared/store/LanguageContext';
 
 export default function HistoryScreen() {
   const router = useRouter();
   const { auth } = useAuth();
-  const userEmail = auth.email ?? 'usuario@ecoruteando.com';
+  const { t } = useLanguage();
 
+  const userEmail = auth.email ?? 'usuario@ecoruteando.com';
   const insets = useSafeAreaInsets();
 
+  const MOCK_TRIPS = [
+    {
+      id: '1',
+      from: t('history.trips.trip1.from'),
+      to: t('history.trips.trip1.to'),
+      mode: t('history.trips.trip1.mode'),
+      co2: t('history.trips.trip1.co2'),
+      date: t('history.trips.trip1.date'),
+    },
+  ];
+
   const handleExportPDF = () => {
-    // Aquí luego conectas tu lógica real de exportación a PDF
     console.log('Exportar historial a PDF');
   };
 
   const handleExportExcel = () => {
-    // Aquí luego conectas tu lógica real de exportación a Excel
     console.log('Exportar historial a Excel');
   };
 
@@ -64,110 +47,99 @@ export default function HistoryScreen() {
     <LinearGradient
       colors={['#1a3d2b', '#2c5f3f', '#4a8f65']}
       style={s.bg}
-      start={{ x: 0.1, y: 0 }}
-      end={{ x: 0.9, y: 1 }}
     >
-      <SafeAreaView
-        style={[
-          s.safeArea,
-          {
-            paddingTop: insets.top,
-          },
-        ]}
-      >
-        {/* burbujas de fondo */}
+      <SafeAreaView style={[s.safeArea, { paddingTop: insets.top }]}>
+
+        {/* Burbujas */}
         <View style={s.circle1} />
         <View style={s.circle2} />
         <View style={s.circle3} />
 
-        <ScrollView
-          contentContainerStyle={s.scroll}
-          showsVerticalScrollIndicator={false}
-        >
+        <ScrollView contentContainerStyle={s.scroll}>
           <View style={s.wrapper}>
-            {/* Header */}
+
+            {/* HEADER */}
             <View style={s.headerRow}>
               <TouchableOpacity
                 style={s.backBtn}
                 onPress={() => router.back()}
-                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
               >
                 <Ionicons
                   name="arrow-back"
                   size={18}
                   color={colors.ecoMain}
                 />
-                <Text style={s.backText}>Volver</Text>
+                <Text style={s.backText}>
+                    {t('auth.back')}
+                </Text>
               </TouchableOpacity>
 
               <View style={s.headerTextBlock}>
-                <Text style={s.title}>Historial de trayectos</Text>
-                <Text style={s.subtitle}>{userEmail}</Text>
+                <Text style={s.title}>
+                  {t('history.title')}
+                </Text>
+                <Text style={s.subtitle}>
+                  {userEmail}
+                </Text>
               </View>
             </View>
 
-            {/* Fila de resumen + exportar */}
+            {/* RESUMEN + EXPORT */}
             <View style={s.topRow}>
-              {/* Resumen rápido */}
+
               <View style={s.summaryRow}>
                 <View style={s.summaryCard}>
-                  <Ionicons
-                    name="trail-sign-outline"
-                    size={18}
-                    color="#047857"
-                  />
+                  <Ionicons name="trail-sign-outline" size={18} color="#047857" />
                   <View style={{ flex: 1 }}>
-                    <Text style={s.summaryLabel}>Trayectos registrados</Text>
-                    <Text style={s.summaryNumber}>{MOCK_TRIPS.length}</Text>
+                    <Text style={s.summaryLabel}>
+                      {t('history.tripsRegistered')}
+                    </Text>
+                    <Text style={s.summaryNumber}>
+                      {MOCK_TRIPS.length}
+                    </Text>
                   </View>
                 </View>
 
                 <View style={s.summaryCard}>
-                  <Ionicons
-                    name="leaf-outline"
-                    size={18}
-                    color="#16a34a"
-                  />
+                  <Ionicons name="leaf-outline" size={18} color="#16a34a" />
                   <View style={{ flex: 1 }}>
-                    <Text style={s.summaryLabel}>CO₂ total evitado</Text>
+                    <Text style={s.summaryLabel}>
+                      {t('history.totalCO2')}
+                    </Text>
                     <Text style={s.summaryNumber}>~1.0 t</Text>
                   </View>
                 </View>
               </View>
 
-              {/* Botones exportar */}
               <View style={s.exportCol}>
                 <TouchableOpacity
                   style={s.exportBtnPdf}
                   onPress={handleExportPDF}
                 >
-                  <Ionicons
-                    name="document-text-outline"
-                    size={16}
-                    color="#f9fafb"
-                  />
-                  <Text style={s.exportBtnPdfText}>Exportar PDF</Text>
+                  <Ionicons name="document-text-outline" size={16} color="#fff" />
+                  <Text style={s.exportBtnPdfText}>
+                    {t('history.exportPdf')}
+                  </Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity
                   style={s.exportBtnExcel}
                   onPress={handleExportExcel}
                 >
-                  <Ionicons
-                    name="download-outline"
-                    size={16}
-                    color="#166534"
-                  />
-                  <Text style={s.exportBtnExcelText}>Exportar Excel</Text>
+                  <Ionicons name="download-outline" size={16} color="#166534" />
+                  <Text style={s.exportBtnExcelText}>
+                    {t('history.exportExcel')}
+                  </Text>
                 </TouchableOpacity>
               </View>
+
             </View>
 
-            {/* Lista de trayectos */}
+            {/* LISTA */}
             <View style={s.list}>
               {MOCK_TRIPS.map((trip, index) => (
                 <View key={trip.id} style={s.tripRowWrapper}>
-                  {/* línea de timeline a la izquierda */}
+
                   <View style={s.timelineCol}>
                     <View style={s.timelineCircle} />
                     {index < MOCK_TRIPS.length - 1 && (
@@ -175,40 +147,44 @@ export default function HistoryScreen() {
                     )}
                   </View>
 
-                  {/* tarjeta de trayecto */}
                   <View style={s.tripCard}>
+
                     <View style={s.tripHeaderRow}>
                       <View style={s.tripTitleBlock}>
-                        <Text style={s.tripTitle}>{trip.from}</Text>
+                        <Text style={s.tripTitle}>
+                          {trip.from}
+                        </Text>
+
                         <View style={s.tripArrowRow}>
                           <Ionicons
                             name="arrow-forward-outline"
                             size={14}
                             color="#6b7280"
                           />
-                          <Text style={s.tripTitleDest}>{trip.to}</Text>
+                          <Text style={s.tripTitleDest}>
+                            {trip.to}
+                          </Text>
                         </View>
                       </View>
-                      <Text style={s.tripDate}>{trip.date}</Text>
+
+                      <Text style={s.tripDate}>
+                        {trip.date}
+                      </Text>
                     </View>
 
                     <View style={s.tripMetaRow}>
                       <View style={s.chip}>
-                        <Ionicons
-                          name="bicycle-outline"
-                          size={14}
-                          color="#065f46"
-                        />
-                        <Text style={s.chipText}>{trip.mode}</Text>
+                        <Ionicons name="bicycle-outline" size={14} color="#065f46" />
+                        <Text style={s.chipText}>
+                          {trip.mode}
+                        </Text>
                       </View>
 
                       <View style={s.co2Pill}>
-                        <Ionicons
-                          name="cloud-outline"
-                          size={14}
-                          color="#16a34a"
-                        />
-                        <Text style={s.co2Text}>{trip.co2}</Text>
+                        <Ionicons name="cloud-outline" size={14} color="#16a34a" />
+                        <Text style={s.co2Text}>
+                          {trip.co2}
+                        </Text>
                       </View>
                     </View>
 
@@ -220,21 +196,23 @@ export default function HistoryScreen() {
                           color="#047857"
                         />
                         <Text style={s.linkText}>
-                          Ver detalles del recorrido
+                          {t('history.viewDetails')}
                         </Text>
                       </TouchableOpacity>
                     </View>
+
                   </View>
                 </View>
               ))}
             </View>
+
           </View>
         </ScrollView>
+
       </SafeAreaView>
     </LinearGradient>
   );
 }
-
 const s = StyleSheet.create({
   bg: {
     flex: 1,

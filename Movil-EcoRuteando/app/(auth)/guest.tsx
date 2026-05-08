@@ -12,17 +12,17 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-
+import { useLanguage } from '../../src/shared/store/LanguageContext';
 import { colors, spacing } from '../../src/shared/theme';
 import { LogoCircle } from '../../src/shared/components/landing/LogoCircle';
 import { useThemeMode } from '../../src/shared/store/ThemeContext';
-
 export default function GuestScreen() {
   const router = useRouter();
   const { theme } = useThemeMode();
   const isDark = theme === 'dark';
+  const { t } = useLanguage();
 
-  const bgGradient = isDark
+  const bgGradient: [string, string, string] = isDark
     ? ['#022c22', '#064e3b', '#14532d']
     : ['#1a3d2b', '#2c5f3f', '#4a8f65'];
 
@@ -59,20 +59,19 @@ export default function GuestScreen() {
         <View style={s.wrapper}>
           {/* Título e intro */}
           <View style={s.hero}>
-            <Text style={s.heroTitle}>Modo invitado</Text>
+            <Text style={s.heroTitle}>{t('guest.title')}</Text>
             <Text style={s.heroSubtitle}>
-              Explora cómo funciona EcoRuteando con una ruta ecológica de ejemplo.
-              Para ver tus propias rutas en tiempo real, crea una cuenta gratuita.
+              {t('guest.subtitle')}
             </Text>
           </View>
 
           {/* Ruta de ejemplo */}
           <View style={s.card}>
             <Text style={s.cardTitle}>
-              Ruta ecológica de ejemplo
+              {t('guest.routeTitle')}
             </Text>
             <Text style={s.cardSubtitle}>
-              Ejemplo de trayecto combinado entre transporte público y bicicleta.
+              {t('guest.routeSubtitle')}
             </Text>
 
             <View style={s.routeRow}>
@@ -83,9 +82,9 @@ export default function GuestScreen() {
                   color="#16a34a"
                 />
                 <View style={s.routeTextBlock}>
-                  <Text style={s.routeLabel}>Origen</Text>
+                  <Text style={s.routeLabel}>{t('guest.origin')}</Text>
                   <Text style={s.routeValue}>
-                    Parque Santander, Neiva
+                    {t('guest.originPlace')}
                   </Text>
                 </View>
               </View>
@@ -106,9 +105,9 @@ export default function GuestScreen() {
                   color="#0f172a"
                 />
                 <View style={s.routeTextBlock}>
-                  <Text style={s.routeLabel}>Destino</Text>
+                  <Text style={s.routeLabel}>{t('guest.destination')}</Text>
                   <Text style={s.routeValue}>
-                    Universidad Surcolombiana
+                    {t('guest.destinationPlace')}
                   </Text>
                 </View>
               </View>
@@ -121,7 +120,7 @@ export default function GuestScreen() {
                   size={16}
                   color="#6b7280"
                 />
-                <Text style={s.metaText}>28 min aprox.</Text>
+                <Text style={s.metaText}>{t('guest.timeExample')}</Text>
               </View>
               <View style={s.metaItem}>
                 <Ionicons
@@ -129,7 +128,7 @@ export default function GuestScreen() {
                   size={16}
                   color="#6b7280"
                 />
-                <Text style={s.metaText}>7.2 km</Text>
+                <Text style={s.metaText}>{t('guest.distanceExample')}</Text>
               </View>
               <View style={s.metaItem}>
                 <Ionicons
@@ -137,7 +136,7 @@ export default function GuestScreen() {
                   size={16}
                   color="#16a34a"
                 />
-                <Text style={s.metaText}>34% menos CO₂</Text>
+                <Text style={s.metaText}>{t('guest.co2Reduction')}</Text>
               </View>
             </View>
           </View>
@@ -145,11 +144,10 @@ export default function GuestScreen() {
           {/* Mapa demo */}
           <View style={s.card}>
             <Text style={s.cardTitle}>
-              Vista del mapa (demo)
+              {t('guest.mapTitle')}
             </Text>
             <Text style={s.cardSubtitle}>
-              En modo invitado verás un mapa de ejemplo. Al registrarte podrás
-              calcular rutas reales sobre el mapa.
+              {t('guest.mapSubtitle')}
             </Text>
 
             <View style={s.mapWrapper}>
@@ -166,11 +164,10 @@ export default function GuestScreen() {
           {/* CTA */}
           <View style={s.ctaCard}>
             <Text style={s.ctaTitle}>
-              Da el siguiente paso hacia una movilidad más verde
+              {t('guest.ctaTitle')}
             </Text>
             <Text style={s.ctaText}>
-              Crea tu cuenta y empieza a planear rutas ecológicas, ver tu impacto
-              en CO₂ y acceder a todas las funciones de EcoRuteando.
+              {t('guest.ctaText')}
             </Text>
 
             <View style={s.ctaButtonsRow}>
@@ -178,14 +175,14 @@ export default function GuestScreen() {
                 style={s.primaryBtn}
                 onPress={() => router.push('/(auth)/register')}
               >
-                <Text style={s.primaryBtnText}>Crear cuenta</Text>
+                <Text style={s.primaryBtnText}>{t('guest.ctaPrimaryBtn')}</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
                 style={s.secondaryBtn}
                 onPress={() => router.push('/(auth)/login')}
               >
-                <Text style={s.secondaryBtnText}>Iniciar sesión</Text>
+                <Text style={s.secondaryBtnText}>{t('guest.ctaSecondaryBtn')}</Text>
               </TouchableOpacity>
             </View>
           </View>

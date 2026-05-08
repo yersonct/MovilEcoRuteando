@@ -7,6 +7,7 @@ import {
   ScrollView,
   TouchableOpacity,
 } from 'react-native';
+import { useLanguage } from '../../src/shared/store/LanguageContext';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -25,57 +26,64 @@ export default function HomeScreen() {
 
   const insets = useSafeAreaInsets();
   const userEmail = auth.email ?? 'tucorreo@ejemplo.com';
-
-  const cards = [
-    {
-      key: 'plan',
-      icon: 'bicycle-outline' as const,
-      title: 'Planear ruta',
-      desc: 'Encuentra la ruta más ecológica para tu destino.',
-      onPress: () => router.push('/(tabs)/plan-route'),
-      gradient: ['#6EE7B7', '#059669'],
-    },
-    {
-      key: 'history',
-      icon: 'stats-chart-outline' as const,
-      title: 'Mi historial',
-      desc: 'Revisa tu impacto ambiental y el ahorro de CO₂.',
-      onPress: () => router.push('/(tabs)/history'),
-      gradient: ['#A7F3D0', '#10B981'],
-    },
-    {
-      key: 'favorites',
-      icon: 'heart-outline' as const,
-      title: 'Rutas favoritas',
-      desc: 'Accede rápido a tus rutas ecológicas preferidas.',
-      onPress: () => router.push('/(tabs)/favorites'),
-      gradient: ['#BBF7D0', '#16A34A'],
-    },
-    {
-      key: 'poi',
-      icon: 'location-outline' as const,
-      title: 'Puntos de interés',
-      desc: 'Explora lugares ecológicos en tu ruta.',
-      onPress: () => router.push('/(tabs)/poi'),
-      gradient: ['#6EE7B7', '#14B8A6'],
-    },
-    {
-      key: 'report',
-      icon: 'alert-circle-outline' as const,
-      title: 'Reportar problema',
-      desc: 'Ayuda mejorando las rutas reportando obstáculos.',
-      onPress: () => router.push('/(tabs)/report'),
-      gradient: ['#FECACA', '#F97373'],
-    },
-    {
-      key: 'profile',
-      icon: 'person-circle-outline' as const,
-      title: 'Mi perfil',
-      desc: 'Gestiona tus datos, seguridad y soporte técnico.',
-      onPress: () => router.push('/(tabs)/profile'),
-      gradient: ['#bfdbfe', '#1d4ed8'],
-    },
-  ];
+  const { t } = useLanguage();
+  const cards: {
+    key: string;
+    icon: keyof typeof Ionicons.glyphMap;
+    title: string;
+    desc: string;
+    onPress: () => void;
+    gradient: [string, string];
+  }[] = [
+  {
+    key: 'plan',
+    icon: 'bicycle-outline' as const,
+    title: t('home.planTitle'),
+    desc: t('home.planDesc'),
+    onPress: () => router.push('/(tabs)/plan-route'),
+    gradient: ['#6EE7B7', '#059669'],
+  },
+  {
+    key: 'history',
+    icon: 'stats-chart-outline' as const,
+    title: t('home.historyTitle'),
+    desc: t('home.historyDesc'),
+    onPress: () => router.push('/(tabs)/history'),
+    gradient: ['#A7F3D0', '#10B981'],
+  },
+  {
+    key: 'favorites',
+    icon: 'heart-outline' as const,
+    title: t('home.favoritesTitle'),
+    desc: t('home.favoritesDesc'),
+    onPress: () => router.push('/(tabs)/favorites'),
+    gradient: ['#BBF7D0', '#16A34A'],
+  },
+  {
+    key: 'poi',
+    icon: 'location-outline' as const,
+    title: t('home.poiTitle'),
+    desc: t('home.poiDesc'),
+    onPress: () => router.push('/(tabs)/poi'),
+    gradient: ['#6EE7B7', '#14B8A6'],
+  },
+  {
+    key: 'report',
+    icon: 'alert-circle-outline' as const,
+    title: t('home.reportTitle'),
+    desc: t('home.reportDesc'),
+    onPress: () => router.push('/(tabs)/report'),
+    gradient: ['#FECACA', '#F97373'],
+  },
+  {
+    key: 'profile',
+    icon: 'person-circle-outline' as const,
+    title: t('home.profileTitle'),
+    desc: t('home.profileDesc'),
+    onPress: () => router.push('/(tabs)/profile'),
+    gradient: ['#bfdbfe', '#1d4ed8'],
+  },
+];
 
   return (
     <LinearGradient
@@ -120,13 +128,13 @@ export default function HomeScreen() {
                   size={18}
                   color="rgba(255,255,255,0.9)"
                 />
-                <Text style={s.logoutText}>Cerrar sesión</Text>
+                <Text style={s.logoutText}>{t('home.logout')}</Text>
               </TouchableOpacity>
             </View>
 
             {/* Bienvenida */}
             <View style={s.welcomeBlock}>
-              <Text style={s.welcomeTitle}>¡Bienvenido de vuelta!</Text>
+              <Text style={s.welcomeTitle}>{t('home.welcome')}</Text>
               <Text style={s.welcomeEmail}>{userEmail}</Text>
             </View>
 
@@ -161,17 +169,16 @@ export default function HomeScreen() {
 
             {/* Impacto ambiental */}
             <View style={s.impactCard}>
-              <Text style={s.impactTitle}>Tu impacto en el planeta</Text>
+              <Text style={s.impactTitle}>{t('home.impactTitle')}</Text>
               <Text style={s.impactText}>
-                Cada trayecto ecológico cuenta. Pronto podrás ver aquí el CO₂ que
-                has evitado emitir.
+                {t('home.impactText')}
               </Text>
               <TouchableOpacity
                 style={s.impactButton}
                 onPress={() => router.push('/(tabs)/stats')}
               >
                 <Text style={s.impactButtonText}>
-                  Ver estadísticas completas
+                  {t('home.statsButton')}
                 </Text>
               </TouchableOpacity>
             </View>

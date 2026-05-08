@@ -1,12 +1,9 @@
 // src/shared/store/LanguageContext.tsx
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { es } from '../../i18n/es';
-import { en } from '../../i18n/en';
-
-type LangCode = 'es' | 'en';
-
-const messages = { es, en };
+import { translations } from '../../i18n/translations';
+type LangCode = 'es' | 'en' | 'fr' | 'pt';
+const messages = translations;
 
 type LanguageContextType = {
   lang: LangCode;
@@ -23,7 +20,12 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     AsyncStorage.getItem('eco_lang').then(stored => {
-      if (stored === 'es' || stored === 'en') {
+      if(
+  stored === 'es' ||
+  stored === 'en' ||
+  stored === 'fr' ||
+  stored === 'pt'
+)  {
         setLangState(stored);
       }
     });

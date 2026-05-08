@@ -86,19 +86,18 @@ export default function LoginScreen() {
     const e: typeof errors = {};
 
     if (!email) {
-      e.email = t('auth.emailRequired') ?? 'El correo es requerido';
+      e.email = t('auth.emailRequired');
     } else if (!validateEmail(email)) {
       e.email =
-        t('auth.emailInvalid') ?? 'Ingresa un correo válido con @';
+        t('auth.emailInvalid');
     }
 
     if (!password) {
       e.password =
-        t('auth.passwordRequired') ??
-        'La contraseña es requerida';
+        t('auth.passwordRequired');
     } else if (password.length < 8) {
       e.password =
-        t('auth.passwordMin') ?? 'Mínimo 8 caracteres';
+        t('auth.passwordMin');
     }
 
     setErrors(e);
@@ -209,7 +208,7 @@ export default function LoginScreen() {
                 size={20}
                 color={colors.ecoMain}
               />
-              <Text style={s.backText}>Volver</Text>
+              <Text style={s.backText}> {t('auth.back')}</Text>
             </TouchableOpacity>
 
             <Text
@@ -232,7 +231,7 @@ export default function LoginScreen() {
             <View style={s.form}>
               <InputField
                 label={t('auth.emailLabel')}
-                placeholder="admin@ecoruteando.com"
+                placeholder={t('auth.emailPlaceholder')}
                 keyboardType="email-address"
                 autoCapitalize="none"
                 value={email}
@@ -242,7 +241,7 @@ export default function LoginScreen() {
               <InputField
                 label={t('auth.passwordLabel')}
                 placeholder={
-                  t('auth.passwordPlaceholder') ?? 'Tu contraseña'
+                  t('auth.passwordPlaceholder') 
                 }
                 isPassword
                 value={password}
@@ -275,7 +274,7 @@ export default function LoginScreen() {
                   isDark && { color: '#9ca3af' },
                 ]}
               >
-                {t('auth.orContinueWith') ?? 'O continúa con'}
+                {t('auth.orContinueWith')}
               </Text>
               <View style={s.line} />
             </View>
@@ -293,15 +292,13 @@ export default function LoginScreen() {
                   isDark && { color: '#9ca3af' },
                 ]}
               >
-                {t('auth.noAccount') ??
-                  '¿No tienes cuenta? '}
+                {t('auth.noAccount')}
               </Text>
               <TouchableOpacity
                 onPress={() => router.push('/(auth)/register')}
               >
                 <Text style={s.registerLink}>
-                  {t('auth.registerHere') ??
-                    'Regístrate aquí.'}
+                  {t('auth.registerHere')}
                 </Text>
               </TouchableOpacity>
             </View>

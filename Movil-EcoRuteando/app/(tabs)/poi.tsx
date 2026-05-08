@@ -13,50 +13,52 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useLanguage } from '../../src/shared/store/LanguageContext';
 import { spacing, colors } from '../../src/shared/theme';
 import { useAuth } from '../../src/shared/store/AuthContext';
-
-const MOCK_POI = [
-  {
-    id: '1',
-    name: 'Parque Santander',
-    type: 'Parque público',
-    desc: 'Zona verde ideal para descansar durante tu trayecto.',
-    distance: 'A 500 m de tu ruta',
-    isEco: true,
-  },
-  {
-    id: '2',
-    name: 'Cicloparqueadero Central',
-    type: 'Cicloparqueadero',
-    desc: 'Parqueadero seguro para bicicletas junto al centro.',
-    distance: 'A 200 m de tu destino',
-    isEco: true,
-  },
-  {
-    id: '3',
-    name: 'Punto de reciclaje principal',
-    type: 'Punto ecológico',
-    desc: 'Entrega de residuos reciclables y educación ambiental.',
-    distance: 'A 800 m de tu ruta',
-    isEco: true,
-  },
-  {
-    id: '4',
-    name: 'Café La Ruta',
-    type: 'Cafetería',
-    desc: 'Lugar para tomar algo y recargar energía durante el recorrido.',
-    distance: 'A 300 m de tu ruta',
-    isEco: false,
-  },
-];
 
 export default function PoiScreen() {
   const router = useRouter();
   const { auth } = useAuth();
-  const userEmail = auth.email ?? 'usuario@ecoruteando.com';
+  const { t } = useLanguage();
 
+  const userEmail = auth.email ?? 'usuario@ecoruteando.com';
   const insets = useSafeAreaInsets();
+
+  const MOCK_POI = [
+    {
+      id: '1',
+      name: t('poi.mock.park1.name'),
+      type: t('poi.types.park'),
+      desc: t('poi.mock.park1.desc'),
+      distance: t('poi.distance.nearRoute'),
+      isEco: true,
+    },
+    {
+      id: '2',
+      name: t('poi.mock.bike1.name'),
+      type: t('poi.types.bike'),
+      desc: t('poi.mock.bike1.desc'),
+      distance: t('poi.distance.nearDestination'),
+      isEco: true,
+    },
+    {
+      id: '3',
+      name: t('poi.mock.recycle1.name'),
+      type: t('poi.types.recycle'),
+      desc: t('poi.mock.recycle1.desc'),
+      distance: t('poi.distance.nearRoute'),
+      isEco: true,
+    },
+    {
+      id: '4',
+      name: t('poi.mock.cafe1.name'),
+      type: t('poi.types.cafe'),
+      desc: t('poi.mock.cafe1.desc'),
+      distance: t('poi.distance.nearRoute'),
+      isEco: false,
+    },
+  ];
 
   return (
     <LinearGradient
@@ -69,11 +71,10 @@ export default function PoiScreen() {
         style={[
           s.safeArea,
           {
-            paddingTop: insets.top, // respeta notch
+            paddingTop: insets.top,
           },
         ]}
       >
-        {/* burbujas */}
         <View style={s.circle1} />
         <View style={s.circle2} />
         <View style={s.circle3} />
@@ -95,24 +96,21 @@ export default function PoiScreen() {
                   size={18}
                   color={colors.ecoMain}
                 />
-                <Text style={s.backText}>Volver</Text>
+                <Text style={s.backText}>{t('poi.back')}</Text>
               </TouchableOpacity>
 
               <View style={s.headerTextBlock}>
-                <Text style={s.title}>Puntos de interés</Text>
+                <Text style={s.title}>{t('poi.title')}</Text>
                 <Text style={s.subtitle}>{userEmail}</Text>
               </View>
             </View>
 
-            {/* Texto de ayuda */}
+            {/* Helper */}
             <View style={s.hero}>
-              <Text style={s.helperText}>
-                Explora lugares públicos cercanos a tus trayectos: parques, cafés,
-                cicloparqueaderos, puntos ecológicos y más.
-              </Text>
+              <Text style={s.helperText}>{t('poi.helper')}</Text>
             </View>
 
-            {/* Lista de puntos */}
+            {/* Lista */}
             <View style={s.list}>
               {MOCK_POI.map(poi => (
                 <View key={poi.id} style={s.poiCard}>
@@ -163,27 +161,21 @@ export default function PoiScreen() {
                     </View>
 
                     <View style={s.actionsRow}>
-                      <TouchableOpacity
-                        style={s.secondaryBtn}
-                        onPress={() => {
-                          // futuro: detalle del POI
-                        }}
-                      >
+                      <TouchableOpacity style={s.secondaryBtn}>
                         <Ionicons
                           name="information-circle-outline"
                           size={14}
                           color="#047857"
                         />
-                        <Text style={s.secondaryBtnText}>Detalles</Text>
+                        <Text style={s.secondaryBtnText}>
+                          {t('poi.actions.details')}
+                        </Text>
                       </TouchableOpacity>
 
-                      <TouchableOpacity
-                        style={s.viewBtn}
-                        onPress={() => {
-                          // futuro: centrar mapa en este punto
-                        }}
-                      >
-                        <Text style={s.viewBtnText}>Ver en el mapa</Text>
+                      <TouchableOpacity style={s.viewBtn}>
+                        <Text style={s.viewBtnText}>
+                          {t('poi.actions.map')}
+                        </Text>
                         <Ionicons
                           name="map-outline"
                           size={14}
@@ -201,7 +193,6 @@ export default function PoiScreen() {
     </LinearGradient>
   );
 }
-
 const s = StyleSheet.create({
   bg: {
     flex: 1,

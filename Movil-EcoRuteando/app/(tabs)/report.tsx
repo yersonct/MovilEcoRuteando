@@ -14,23 +14,53 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-
 import { spacing, colors } from '../../src/shared/theme';
 import { useAuth } from '../../src/shared/store/AuthContext';
+import { useLanguage } from '../../src/shared/store/LanguageContext';
 
-const OBSTACLE_TYPES = [
-  { key: 'hole', label: 'Hueco en la vía', icon: 'alert-circle-outline' },
-  { key: 'blocked', label: 'Cicloruta bloqueada', icon: 'bicycle-outline' },
-  { key: 'flood', label: 'Inundación / agua', icon: 'water-outline' },
-  { key: 'works', label: 'Obras en la vía', icon: 'construct-outline' },
-  { key: 'traffic', label: 'Tráfico muy pesado', icon: 'car-outline' },
-  { key: 'lighting', label: 'Falta de iluminación', icon: 'moon-outline' },
-  { key: 'other', label: 'Otro problema', icon: 'chatbubble-ellipses-outline' },
-];
 
 export default function ReportScreen() {
   const router = useRouter();
   const { auth } = useAuth();
+const { t } = useLanguage();
+const OBSTACLE_TYPES = [
+  {
+    key: 'hole',
+    label: t('report.obstacles.hole'),
+    icon: 'alert-circle-outline',
+  },
+  {
+    key: 'blocked',
+    label: t('report.obstacles.blocked'),
+    icon: 'bicycle-outline',
+  },
+  {
+    key: 'flood',
+    label: t('report.obstacles.flood'),
+    icon: 'water-outline',
+  },
+  {
+    key: 'works',
+    label: t('report.obstacles.works'),
+    icon: 'construct-outline',
+  },
+  {
+    key: 'traffic',
+    label: t('report.obstacles.traffic'),
+    icon: 'car-outline',
+  },
+  {
+    key: 'lighting',
+    label: t('report.obstacles.lighting'),
+    icon: 'moon-outline',
+  },
+  {
+    key: 'other',
+    label: t('report.obstacles.other'),
+    icon: 'chatbubble-ellipses-outline',
+  },
+];
+
   const userEmail = auth.email ?? 'usuario@ecoruteando.com';
 
   const [selectedType, setSelectedType] = useState<string | null>(null);
@@ -63,211 +93,247 @@ export default function ReportScreen() {
     setShowTypeList(false);
     router.replace('/(tabs)');
   };
+const selectedTypeObj = OBSTACLE_TYPES.find(t => t.key === selectedType);
 
-  const selectedTypeObj = OBSTACLE_TYPES.find(t => t.key === selectedType);
-
-  return (
-    <LinearGradient
-      colors={['#1a3d2b', '#2c5f3f', '#4a8f65']}
-      style={s.bg}
-      start={{ x: 0.1, y: 0 }}
-      end={{ x: 0.9, y: 1 }}
+return (
+  <LinearGradient
+    colors={['#1a3d2b', '#2c5f3f', '#4a8f65']}
+    style={s.bg}
+    start={{ x: 0.1, y: 0 }}
+    end={{ x: 0.9, y: 1 }}
+  >
+    <SafeAreaView
+      style={[
+        s.safeArea,
+        {
+          paddingTop: insets.top,
+        },
+      ]}
     >
-      <SafeAreaView
-        style={[
-          s.safeArea,
-          {
-            paddingTop: insets.top, // respeta notch
-          },
-        ]}
+      <View style={s.circle1} />
+      <View style={s.circle2} />
+      <View style={s.circle3} />
+
+      <ScrollView
+        contentContainerStyle={s.scroll}
+        showsVerticalScrollIndicator={false}
       >
-        <View style={s.circle1} />
-        <View style={s.circle2} />
-        <View style={s.circle3} />
-
-        <ScrollView
-          contentContainerStyle={s.scroll}
-          showsVerticalScrollIndicator={false}
-        >
-          <View style={s.wrapper}>
-            <View style={s.card}>
-              {/* Header */}
-              <View style={s.headerRow}>
-                <TouchableOpacity
-                  style={s.backBtn}
-                  onPress={() => router.back()}
-                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-                >
-                  <Ionicons
-                    name="arrow-back"
-                    size={18}
-                    color={colors.ecoMain}
-                  />
-                  <Text style={s.backText}>Volver</Text>
-                </TouchableOpacity>
-
-                <View style={s.headerTextBlock}>
-                  <Text style={s.title}>Reporte ciudadano</Text>
-                  <Text style={s.subtitle}>{userEmail}</Text>
-                </View>
-              </View>
-
-              <Text style={s.helperText}>
-                Reporta obstáculos que dificulten las rutas ecológicas: huecos,
-                inundaciones, ciclorutas bloqueadas, falta de luz, etc.
-              </Text>
-
-              {/* Select de tipo de obstáculo */}
-              <Text style={s.sectionTitle}>Tipo de obstáculo</Text>
+        <View style={s.wrapper}>
+          <View style={s.card}>
+            {/* Header */}
+            <View style={s.headerRow}>
               <TouchableOpacity
-                style={s.selectTrigger}
-                onPress={() => setShowTypeList(prev => !prev)}
+                style={s.backBtn}
+                onPress={() => router.back()}
+                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
               >
-                <View style={s.selectLeft}>
-                  {selectedTypeObj ? (
-                    <>
-                      <Ionicons
-                        name={selectedTypeObj.icon as any}
-                        size={18}
-                        color="#047857"
-                      />
-                      <Text style={s.selectText}>
-                        {selectedTypeObj.label}
-                      </Text>
-                    </>
-                  ) : (
-                    <Text style={s.selectPlaceholder}>
-                      Selecciona el tipo de obstáculo
-                    </Text>
-                  )}
-                </View>
                 <Ionicons
-                  name={showTypeList ? 'chevron-up-outline' : 'chevron-down-outline'}
-                  size={16}
-                  color="#4b5563"
+                  name="arrow-back"
+                  size={18}
+                  color={colors.ecoMain}
                 />
+                <Text style={s.backText}>
+                  {t('common.back')}
+                </Text>
               </TouchableOpacity>
 
-              {showTypeList && (
-                <View style={s.selectList}>
-                  {OBSTACLE_TYPES.map(item => (
-                    <TouchableOpacity
-                      key={item.key}
-                      style={[
-                        s.selectItem,
-                        selectedType === item.key && s.selectItemSelected,
-                      ]}
-                      onPress={() => {
-                        setSelectedType(item.key);
-                        setShowTypeList(false);
-                      }}
-                    >
-                      <View style={s.selectItemLeft}>
-                        <Ionicons
-                          name={item.icon as any}
-                          size={18}
-                          color={
-                            selectedType === item.key ? '#ffffff' : '#047857'
-                          }
-                        />
-                        <Text
-                          style={[
-                            s.selectItemText,
-                            selectedType === item.key && s.selectItemTextSelected,
-                          ]}
-                        >
-                          {item.label}
-                        </Text>
-                      </View>
-                    </TouchableOpacity>
-                  ))}
-                </View>
-              )}
+              <View style={s.headerTextBlock}>
+                <Text style={s.title}>
+                  {t('report.title')}
+                </Text>
 
-              {/* Ubicación */}
-              <Text style={s.sectionTitle}>Ubicación aproximada</Text>
-              <TextInput
-                placeholder="Ej: Cra 5 con calle 10, junto al parque"
-                placeholderTextColor="rgba(148,163,184,0.9)"
-                value={location}
-                onChangeText={setLocation}
-                style={s.input}
-              />
+                <Text style={s.subtitle}>
+                  {userEmail}
+                </Text>
+              </View>
+            </View>
 
-              {/* Foto */}
-              <Text style={s.sectionTitle}>Foto del obstáculo</Text>
-              <Text style={s.photoHelp}>
-                Adjunta una foto para que el administrador pueda validar mejor el
-                reporte (muy recomendado).
-              </Text>
+            <Text style={s.helperText}>
+              {t('report.helperText')}
+            </Text>
 
-              <View style={s.photoRow}>
-                <TouchableOpacity
-                  style={s.photoBtn}
-                  onPress={handlePickPhoto}
-                >
-                  <Ionicons
-                    name={photoUri ? 'images-outline' : 'camera-outline'}
-                    size={18}
-                    color="#047857"
-                  />
-                  <Text style={s.photoBtnText}>
-                    {photoUri ? 'Cambiar foto' : 'Tomar o seleccionar foto'}
-                  </Text>
-                </TouchableOpacity>
+            {/* Select de tipo de obstáculo */}
+            <Text style={s.sectionTitle}>
+              {t('report.obstacleType')}
+            </Text>
 
-                {photoUri && (
-                  <View style={s.photoPreviewWrapper}>
-                    <Image
-                      source={{ uri: photoUri }}
-                      style={s.photoPreview}
-                      resizeMode="cover"
+            <TouchableOpacity
+              style={s.selectTrigger}
+              onPress={() => setShowTypeList(prev => !prev)}
+            >
+              <View style={s.selectLeft}>
+                {selectedTypeObj ? (
+                  <>
+                    <Ionicons
+                      name={selectedTypeObj.icon as any}
+                      size={18}
+                      color="#047857"
                     />
-                  </View>
+
+                    <Text style={s.selectText}>
+                      {selectedTypeObj.label}
+                    </Text>
+                  </>
+                ) : (
+                  <Text style={s.selectPlaceholder}>
+                    {t('report.selectObstacle')}
+                  </Text>
                 )}
               </View>
 
-              {/* Detalles */}
-              <Text style={s.sectionTitle}>Detalles adicionales</Text>
-              <TextInput
-                placeholder="Describe qué está pasando y cómo afecta la ruta..."
-                placeholderTextColor="rgba(148,163,184,0.9)"
-                value={details}
-                onChangeText={setDetails}
-                multiline
-                numberOfLines={4}
-                style={[s.input, s.textarea]}
+              <Ionicons
+                name={
+                  showTypeList
+                    ? 'chevron-up-outline'
+                    : 'chevron-down-outline'
+                }
+                size={16}
+                color="#4b5563"
               />
+            </TouchableOpacity>
 
-              {/* Enviar */}
+            {showTypeList && (
+              <View style={s.selectList}>
+                {OBSTACLE_TYPES.map(item => (
+                  <TouchableOpacity
+                    key={item.key}
+                    style={[
+                      s.selectItem,
+                      selectedType === item.key &&
+                        s.selectItemSelected,
+                    ]}
+                    onPress={() => {
+                      setSelectedType(item.key);
+                      setShowTypeList(false);
+                    }}
+                  >
+                    <View style={s.selectItemLeft}>
+                      <Ionicons
+                        name={item.icon as any}
+                        size={18}
+                        color={
+                          selectedType === item.key
+                            ? '#ffffff'
+                            : '#047857'
+                        }
+                      />
+
+                      <Text
+                        style={[
+                          s.selectItemText,
+                          selectedType === item.key &&
+                            s.selectItemTextSelected,
+                        ]}
+                      >
+                        {item.label}
+                      </Text>
+                    </View>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            )}
+
+            {/* Ubicación */}
+            <Text style={s.sectionTitle}>
+              {t('report.locationTitle')}
+            </Text>
+
+            <TextInput
+              placeholder={t('report.locationPlaceholder')}
+              placeholderTextColor="rgba(148,163,184,0.9)"
+              value={location}
+              onChangeText={setLocation}
+              style={s.input}
+            />
+
+            {/* Foto */}
+            <Text style={s.sectionTitle}>
+              {t('report.photoTitle')}
+            </Text>
+
+            <Text style={s.photoHelp}>
+              {t('report.photoHelp')}
+            </Text>
+
+            <View style={s.photoRow}>
               <TouchableOpacity
-                style={[
-                  s.sendBtn,
-                  (!selectedType || !location.trim()) && s.sendBtnDisabled,
-                ]}
-                onPress={handleSend}
-                disabled={!selectedType || !location.trim()}
+                style={s.photoBtn}
+                onPress={handlePickPhoto}
               >
-                <Text style={s.sendBtnText}>Enviar reporte</Text>
                 <Ionicons
-                  name="send-outline"
-                  size={16}
-                  color="#ffffff"
+                  name={
+                    photoUri
+                      ? 'images-outline'
+                      : 'camera-outline'
+                  }
+                  size={18}
+                  color="#047857"
                 />
+
+                <Text style={s.photoBtnText}>
+                  {photoUri
+                    ? t('report.changePhoto')
+                    : t('report.takePhoto')}
+                </Text>
               </TouchableOpacity>
 
-              <Text style={s.footerNote}>
-                Los reportes serán validados según RF17 y RF18 del SRS y podrán
-                usarse para ajustar rutas y alertas ecológicas.
-              </Text>
+              {photoUri && (
+                <View style={s.photoPreviewWrapper}>
+                  <Image
+                    source={{ uri: photoUri }}
+                    style={s.photoPreview}
+                    resizeMode="cover"
+                  />
+                </View>
+              )}
             </View>
-          </View>
-        </ScrollView>
-      </SafeAreaView>
-    </LinearGradient>
-  );
-}
 
+            {/* Detalles */}
+            <Text style={s.sectionTitle}>
+              {t('report.detailsTitle')}
+            </Text>
+
+            <TextInput
+              placeholder={t('report.detailsPlaceholder')}
+              placeholderTextColor="rgba(148,163,184,0.9)"
+              value={details}
+              onChangeText={setDetails}
+              multiline
+              numberOfLines={4}
+              style={[s.input, s.textarea]}
+            />
+
+            {/* Enviar */}
+            <TouchableOpacity
+              style={[
+                s.sendBtn,
+                (!selectedType || !location.trim()) &&
+                  s.sendBtnDisabled,
+              ]}
+              onPress={handleSend}
+              disabled={!selectedType || !location.trim()}
+            >
+              <Text style={s.sendBtnText}>
+                {t('report.send')}
+              </Text>
+
+              <Ionicons
+                name="send-outline"
+                size={16}
+                color="#ffffff"
+              />
+            </TouchableOpacity>
+
+            <Text style={s.footerNote}>
+              {t('report.footerNote')}
+            </Text>
+          </View>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  </LinearGradient>
+);
+}
 const s = StyleSheet.create({
   bg: {
     flex: 1,

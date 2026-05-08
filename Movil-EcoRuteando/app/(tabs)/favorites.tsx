@@ -15,32 +15,35 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { spacing, colors } from '../../src/shared/theme';
 import { useAuth } from '../../src/shared/store/AuthContext';
-
-const MOCK_FAVORITES = [
-  {
-    id: '1',
-    name: 'Casa → Trabajo',
-    from: 'Barrio Las Palmas',
-    to: 'Centro de Neiva',
-    mode: 'Bus + Bicicleta',
-    co2: '0.20 t CO₂ evitado por mes',
-  },
-  {
-    id: '2',
-    name: 'Universidad → Parque',
-    from: 'Universidad',
-    to: 'Parque Santander',
-    mode: 'Solo Bicicleta',
-    co2: '0.10 t CO₂ evitado por mes',
-  },
-];
+import { useLanguage } from '../../src/shared/store/LanguageContext';
 
 export default function FavoritesScreen() {
   const router = useRouter();
   const { auth } = useAuth();
+  const { t } = useLanguage();
+
   const userEmail = auth.email ?? 'usuario@ecoruteando.com';
 
   const insets = useSafeAreaInsets();
+
+  const MOCK_FAVORITES = [
+    {
+      id: '1',
+      name: t('favorites.route1Name'),
+      from: t('favorites.route1From'),
+      to: t('favorites.route1To'),
+      mode: t('favorites.route1Mode'),
+      co2: t('favorites.route1Co2'),
+    },
+    {
+      id: '2',
+      name: t('favorites.route2Name'),
+      from: t('favorites.route2From'),
+      to: t('favorites.route2To'),
+      mode: t('favorites.route2Mode'),
+      co2: t('favorites.route2Co2'),
+    },
+  ];
 
   return (
     <LinearGradient
@@ -53,7 +56,7 @@ export default function FavoritesScreen() {
         style={[
           s.safeArea,
           {
-            paddingTop: insets.top, // respeta notch
+            paddingTop: insets.top,
           },
         ]}
       >
@@ -79,11 +82,15 @@ export default function FavoritesScreen() {
                   size={18}
                   color={colors.ecoMain}
                 />
-                <Text style={s.backText}>Volver</Text>
+                <Text style={s.backText}>
+                  {t('favorites.back')}
+                </Text>
               </TouchableOpacity>
 
               <View style={s.headerTextBlock}>
-                <Text style={s.title}>Rutas favoritas</Text>
+                <Text style={s.title}>
+                  {t('favorites.title')}
+                </Text>
                 <Text style={s.subtitle}>{userEmail}</Text>
               </View>
             </View>
@@ -97,7 +104,9 @@ export default function FavoritesScreen() {
                   color="#b91c1c"
                 />
                 <View style={{ flex: 1 }}>
-                  <Text style={s.summaryLabel}>Rutas guardadas</Text>
+                  <Text style={s.summaryLabel}>
+                    {t('favorites.savedRoutes')}
+                  </Text>
                   <Text style={s.summaryNumber}>
                     {MOCK_FAVORITES.length}
                   </Text>
@@ -111,8 +120,12 @@ export default function FavoritesScreen() {
                   color="#16a34a"
                 />
                 <View style={{ flex: 1 }}>
-                  <Text style={s.summaryLabel}>Enfoque</Text>
-                  <Text style={s.summaryNumber}>Rutas eco</Text>
+                  <Text style={s.summaryLabel}>
+                    {t('favorites.focus')}
+                  </Text>
+                  <Text style={s.summaryNumber}>
+                    {t('favorites.ecoRoutes')}
+                  </Text>
                 </View>
               </View>
             </View>
@@ -128,15 +141,20 @@ export default function FavoritesScreen() {
                         size={18}
                         color="#ef4444"
                       />
-                      <Text style={s.routeName}>{route.name}</Text>
+                      <Text style={s.routeName}>
+                        {route.name}
+                      </Text>
                     </View>
+
                     <View style={s.badge}>
                       <Ionicons
                         name="sparkles-outline"
                         size={14}
                         color="#047857"
                       />
-                      <Text style={s.badgeText}>Eco</Text>
+                      <Text style={s.badgeText}>
+                        {t('favorites.title')}
+                      </Text>
                     </View>
                   </View>
 
@@ -153,15 +171,26 @@ export default function FavoritesScreen() {
                     </View>
 
                     <View style={s.routeTextCol}>
-                      <Text style={s.routeLabel}>Origen</Text>
-                      <Text style={s.routeValue}>{route.from}</Text>
+                      <Text style={s.routeLabel}>
+                        {t('favorites.origin')}
+                      </Text>
+
+                      <Text style={s.routeValue}>
+                        {route.from}
+                      </Text>
 
                       <Text
-                        style={[s.routeLabel, { marginTop: 6 }]}
+                        style={[
+                          s.routeLabel,
+                          { marginTop: 6 },
+                        ]}
                       >
-                        Destino
+                        {t('favorites.destination')}
                       </Text>
-                      <Text style={s.routeValue}>{route.to}</Text>
+
+                      <Text style={s.routeValue}>
+                        {route.to}
+                      </Text>
                     </View>
                   </View>
 
@@ -172,7 +201,9 @@ export default function FavoritesScreen() {
                         size={14}
                         color="#065f46"
                       />
-                      <Text style={s.chipText}>{route.mode}</Text>
+                      <Text style={s.chipText}>
+                        {route.mode}
+                      </Text>
                     </View>
 
                     <View style={s.co2Pill}>
@@ -181,7 +212,9 @@ export default function FavoritesScreen() {
                         size={14}
                         color="#16a34a"
                       />
-                      <Text style={s.co2Text}>{route.co2}</Text>
+                      <Text style={s.co2Text}>
+                        {route.co2}
+                      </Text>
                     </View>
                   </View>
 
@@ -197,8 +230,9 @@ export default function FavoritesScreen() {
                         size={14}
                         color="#047857"
                       />
+
                       <Text style={s.secondaryBtnText}>
-                        Ver detalles
+                        {t('favorites.detailsButton')}
                       </Text>
                     </TouchableOpacity>
 
@@ -209,8 +243,9 @@ export default function FavoritesScreen() {
                       }}
                     >
                       <Text style={s.primaryBtnText}>
-                        Usar esta ruta
+                        {t('favorites.useRouteButton')}
                       </Text>
+
                       <Ionicons
                         name="arrow-forward"
                         size={14}
@@ -227,7 +262,6 @@ export default function FavoritesScreen() {
     </LinearGradient>
   );
 }
-
 const s = StyleSheet.create({
   bg: {
     flex: 1,
